@@ -1108,7 +1108,7 @@ function page(id){
  $('label').textContent='FORM '+pad(id)+(found?'　発見済み':'　未発見');
  $('bio').textContent=found?names[id]:'？？？';
  $('trait').textContent=found?traits[id]:'発見すると姿と特徴が記録されます。';
- $('hint').textContent=hint(id);
+ $('hint').textContent=found?hint(id):'秘密　発見すると解放されます。';
  portrait()
 }
 function portrait(){
