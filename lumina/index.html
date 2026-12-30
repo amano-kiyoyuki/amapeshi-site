@@ -73,9 +73,9 @@ main{width:min(93vw,clamp(338px,calc(100svh - 275px),620px));padding:16px 0}
 header,.row,button,.flex{display:flex;align-items:center;gap:10px}header,.row{justify-content:space-between}
 svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.5}
 strong{font:600 18px Arial;letter-spacing:5px}header .flex svg{width:31px;height:31px;color:#58eaff;filter:drop-shadow(0 0 7px #098aff)}
-button,select,summary{cursor:pointer;touch-action:manipulation}button,select{border:1px solid #a4dfff33;border-radius:12px;padding:9px;color:#cdf3ff;background:#11213a88;justify-content:center;transition:.2s}
+button{cursor:pointer;touch-action:manipulation}button{border:1px solid #a4dfff33;border-radius:12px;padding:9px;color:#cdf3ff;background:#11213a88;justify-content:center;transition:.2s}
 button:hover,button:focus-visible{background:#174675;border-color:#63deff99}button:active{transform:scale(.92)}header button{border-radius:50%;padding:8px}header button svg{width:18px;height:18px}
-.row{margin:21px 6px 10px}small,time,summary{font:11px monospace;letter-spacing:1.4px;color:#87b3d5}small{color:#55e8ff}b{font-size:15px;letter-spacing:2px;font-weight:500}
+.row{margin:21px 6px 10px}small,time{font:11px monospace;letter-spacing:1.4px;color:#87b3d5}small{color:#55e8ff}b{font-size:15px;letter-spacing:2px;font-weight:500}
 #tank{position:relative}canvas{display:block;width:100%;aspect-ratio:1;touch-action:manipulation;cursor:crosshair;filter:drop-shadow(0 10px 23px #0055dc37)}
 #toast{position:absolute;bottom:15%;left:50%;transform:translateX(-50%);padding:8px 15px;background:#03142adc;border:1px solid #48cfff77;border-radius:30px;white-space:nowrap;pointer-events:none;opacity:0;transition:.25s}
 section{position:relative;margin:-1% -1% 0;padding:20px 5% 15px;background:linear-gradient(#385674,#13253c 5%,#09172b 44%,#061122 97%,#10233a);box-shadow:0 -2px 5px #58dcff55,0 13px 40px #0009,inset 0 1px #c2faff;border:1px solid #4e799c77;border-radius:7px 7px 20px 20px}
@@ -84,8 +84,8 @@ section{position:relative;margin:-1% -1% 0;padding:20px 5% 15px;background:linea
 i{display:block;background:#25405a;height:4px;border-radius:8px;margin-top:8px}i span{display:block;height:100%;background:var(--c);box-shadow:0 0 9px var(--c);border-radius:8px;transition:width .4s}
 nav{margin-top:19px;grid-template-columns:repeat(4,1fr);gap:2.5%}nav button{flex-direction:column;gap:5px;padding:10px 0;font-size:12px;letter-spacing:1px;color:white;background:linear-gradient(#132c46,#0a1b30)}nav svg{color:#67e8ff;filter:drop-shadow(0 0 5px #109fffaa)}
 footer{display:flex;justify-content:space-between;margin:14px 5px 0;color:#84a9ca;font-size:11px;letter-spacing:1px}#mode:before{content:"";display:inline-block;width:6px;height:6px;background:#5cffe5;border-radius:50%;box-shadow:0 0 8px cyan;margin-right:7px}
-details{position:fixed;bottom:12px;right:12px;z-index:3}summary{padding:10px;text-align:right}details[open],dialog{background:#08162bf7;border:1px solid #34547a;border-radius:16px;padding:16px;color:white;box-shadow:0 12px 50px #0009}details button,select{width:100%;margin:7px 0}dialog{width:min(92vw,400px);line-height:1.85}dialog::backdrop{background:#0009}h3{color:#67ebff;margin:3px 0}dialog button{width:100%}
-@media(max-width:800px){details:not([open]){position:static;margin-top:-6px;justify-self:end;margin-right:3vw}body{align-content:center}main{padding-bottom:5px}.row{margin-top:16px}}
+dialog{background:#08162bf7;border:1px solid #34547a;border-radius:16px;padding:16px;color:white;box-shadow:0 12px 50px #0009}dialog{width:min(92vw,400px);line-height:1.85}dialog::backdrop{background:#0009}h3{color:#67ebff;margin:3px 0}dialog button{width:100%}
+@media(max-width:800px){body{align-content:center}main{padding-bottom:5px}.row{margin-top:16px}}
 
 body{min-height:100vh;min-height:100svh;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
 canvas{filter:none;height:auto;display:block}
@@ -103,7 +103,6 @@ nav{grid-template-columns:repeat(5,1fr);gap:1.8%}
 #species{font-size:clamp(12px,3.4vw,15px);letter-spacing:.5px}
 .row{flex-wrap:wrap;gap:4px}time{font-size:10px;letter-spacing:.6px}
 #meter{height:3px;background:#17314d}#progress{height:100%;background:#63ffea}
-details[open]{max-height:90vh;overflow:auto}select{font-size:16px}
 @media(max-height:720px){main{padding-top:5px}.row{margin-top:6px}section{padding:13px 4% 10px}nav{margin-top:13px}}
 [hidden]{display:none!important}
 #manager, #full, #guide{max-height:88vh;max-height:88svh;overflow:auto;width:min(93vw,434px);background:linear-gradient(150deg,#102745f9,#030e22fc 80%);border-color:#38799e;padding:19px}
@@ -161,8 +160,8 @@ footer{flex-wrap:wrap;gap:4px;font-size:10px;letter-spacing:.4px}
 html,body{overscroll-behavior:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;-webkit-text-size-adjust:100%;touch-action:pan-y}
 html{background:#020713}
 body{margin:0;padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-right)}
-#water,button,summary{touch-action:manipulation}
-dialog,details[open]{overscroll-behavior:contain;touch-action:pan-y;-webkit-overflow-scrolling:touch}
+#water,button{touch-action:manipulation}
+dialog{overscroll-behavior:contain;touch-action:pan-y;-webkit-overflow-scrolling:touch}
 body:has(dialog[open]){overflow:hidden}
 #sound[aria-pressed=true]{color:#6dffff;border-color:#39e3ff85;box-shadow:inset 0 0 12px #00afff33}
 @media(display-mode:standalone){body{min-height:100dvh}main{max-width:min(93vw,calc(100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom) - 247px))}}
@@ -179,7 +178,6 @@ body:has(dialog[open]){overflow:hidden}
 <button id="clean"><svg viewBox="0 0 24 24"><path d="M13 6 10 2Q3 11 3 15a7 7 0 0 0 14 0M7 15q0 3 3 3M18 3q0 5-5 5 5 0 5 5 0-5 5-5-5 0-5-5Z"/></svg>浄化</button>
 <button id="slot"><svg viewBox="0 0 24 24"><path d="M2 7 12 2 22 7 12 12Z M2 12 12 17 22 12M2 17 12 22 22 17"/></svg>SLOT</button>
 <button id="book"><svg viewBox="0 0 24 24"><path d="M12 6Q7 3 2 5V19Q7 17 12 20Q17 17 22 19V5Q17 3 12 6V20 M5 9l4 1 M15 10l4-1"/></svg>図鑑</button></nav></section><footer><span id="mode"></span><button id="next">系譜 ›</button></footer></main>
-<details><summary>DEBUG</summary><select id="pick" aria-label="形態切替"></select><button id="judge">次の判定まで進む</button><button id="skip">＋ 10 分</button><button id="hour">＋ 1 時間</button><button id="day">＋ 1 日</button><button id="reset">リセット</button></details>
 <dialog id="manager" aria-label="培養スロット">
 <header><h3>培養スロット</h3><button id="dismiss">閉じる</button></header>
 <div id="list"></div>
@@ -203,12 +201,13 @@ body:has(dialog[open]){overflow:hidden}
 <p>エサは20秒、浄化は30秒、波動は15秒で回復。満腹時の追加は水質だけを18下げます。水槽のタップには待機中も反応しますが、ごきげんが上がるのは波動の回復後です。</p>
 <p>水質が落ちると光と泳ぎが弱まります。水槽下の「系譜」で平均水質や食事、先代の記録を確認できます。成熟後はここから世代交代もできます。</p>
 <p>継承適性は平均水質、浄化回数、発見した姿、親の適性で決まります。適性は水の汚れを、絆はごきげんの低下を抑えます。入れ替わった卵の環境は親と同じです。</p>
-<p>寿命後はメモリアルで次の卵を迎えるまで待機します。RELEASEとリセットはそのSLOTの系譜も消します。図鑑は全SLOT共通。DEBUGによる変更も保存されます。</p>
+<p>寿命後はメモリアルで次の卵を迎えるまで待機します。RELEASEを選ぶと、そのSLOTの系譜も消去されます。図鑑は全SLOT共通。</p>
 <button id="closeGuide">水槽に戻る</button></dialog>
 <dialog id="album" aria-label="光の生物図鑑"><header><div>光の生物図鑑　<small id="count"></small></div><button id="shut">閉じる</button></header><div id="meter"><div id="progress"></div></div><div id="grid"></div><article id="entry"><canvas width="840" height="300" id="portrait"></canvas><small id="label"></small><h3 id="bio"></h3><p id="trait"></p><small>進化のヒント</small><p id="hint"></p></article></dialog>
 <script>
 window.addEventListener('error',function(e){var el=document.getElementById('boot');el.hidden=false;el.textContent='水槽の起動に失敗しました。Safariで再読み込みしてください。 '+(e.message||'')+' / '+e.lineno})
 </script><script>
+(()=>{
 'use strict';
 const $=id=>document.getElementById(id), C=$('water'),ctx=C.getContext('2d'),{sin,cos,PI,random,hypot,atan2,exp}=Math,T=2*PI,lim=(v,a=0,b=100)=>Math.max(a,Math.min(v,b)),arr=(n,f)=>Array.from({length:n},(_,i)=>f(i)),pad=n=>String(n).padStart(2,'0');
 let g=ctx;
@@ -276,7 +275,7 @@ function finish(v){
  if(v.ended)return;
  v.ended=true;v.pending=null;
  v.history.push({gen:v.gen,f:v.f,age:v.age,forms:v.forms.slice(),quality:Math.round(quality(v)),genes:Math.round(affinity(v)),bond:Math.round(lim(v.joy*6+v.h*.4)),m:v.m});
- if(v===s){init();document.querySelector('details').open=false;for(const id of ['full','diet','confirmGen','record','album','guide'])if($(id).open)$(id).close()}
+ if(v===s){init();for(const id of ['full','diet','confirmGen','record','album','guide'])if($(id).open)$(id).close()}
 }
 function advance(dt,v=s){
  if(v.ended)return;
@@ -341,11 +340,10 @@ function signal(){
  if(active<0)return 'NEW EGG';
  return 'SLOT '+pad(active+1)+' · '+modes[s.m]+' / '+(s.ended?'MEMORY':s.age>=ADULT?'ADULT':s.f===1?'EGG':'GROWING')
 }
-names.forEach((n,i)=>{if(i)$('pick').add(new Option(pad(i)+'　'+n,i))});
 $('meters').innerHTML=['エネルギー','ごきげん','水質'].map((s,i)=>'<div>'+s+'<em></em><i><span style="--c:'+['#49deff','#ae99ff','#46f4ce'][i]+'"></span></i></div>').join('');
 function message(str){$('toast').textContent=str;$('toast').style.opacity=1;clearTimeout(tid);tid=setTimeout(()=>$('toast').style.opacity=0,2300)}
 function ui(){
- $('num').textContent='FORM '+pad(s.f);$('species').textContent=names[s.f];if(+$('pick').value!==s.f)$('pick').value=s.f;
+ $('num').textContent='FORM '+pad(s.f);$('species').textContent=names[s.f];
  $('age').textContent=days(s);
  cooldown();
  $('code').textContent='LUM / '+['AB','CG','AS','VZ'][s.m]+'–'+pad(s.f);
@@ -600,7 +598,6 @@ const manager=$('manager');
 let choosing=-1;
 function loadSlot(i){
  clock();active=i;s=slots[i]||fresh();init();flash=0;$('toast').style.opacity=0;
- document.querySelector('details').open=false;
  if(manager.open)manager.close();
  clock();if(i<0)openSlots()
 }
@@ -651,18 +648,9 @@ $('habitats').onclick=e=>{
 $('dismiss').onclick=()=>manager.close();
 $('backList').onclick=$('keepSlot').onclick=openSlots;
 $('slot').onclick=()=>{clock();openSlots()};
-$('reset').onclick=()=>{if(active>=0&&confirm('このSLOTの全世代の記録をリセットし、培養環境を選び直します。共有図鑑は残ります。')){
- let prev=active;slots[prev]=null;active=slots.findIndex(Boolean);s=slots[active]||fresh();init();clock();document.querySelector('details').open=false;choose(prev)
-}};
 C.onclick=e=>{let r=C.getBoundingClientRect();touch((e.clientX-r.left)*600/r.width,(e.clientY-r.top)*600/r.height)};
 C.onkeydown=e=>{if(e.key==='Enter')touch(300,300)};
 $('pulse').onclick=()=>touch(x>300?170:430,180+random()*220);
-$('pick').onchange=e=>{clockSelection(+e.target.value)};
-
-function skipTime(dt){clock();if(active>=0&&!s.ended){advance(dt);clock()}}
-$('judge').onclick=()=>skipTime(s.left);
-function clockSelection(f){if(s.ended)return;document.getElementById('toast').style.opacity=0;s.f=f;discover(f);if(!s.forms.includes(f))s.forms.push(f);s.left=interval(s);init();clock()}
-$('skip').onclick=()=>skipTime(600);$('hour').onclick=()=>skipTime(H);$('day').onclick=()=>skipTime(D);
 let blue='#159aff',cyan='#53efff',white='#dcffff',purple='#a595ff';
 function line(P,c=cyan,w=1,close=false,fill=null){
  if(!P.length)return;
@@ -1209,4 +1197,5 @@ function frame(now){
  g.restore();glass();$('boot').hidden=true;requestAnimationFrame(frame)
 }
 frame(performance.now())
+})();
 </script></body></html>
