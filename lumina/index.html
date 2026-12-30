@@ -217,16 +217,25 @@ const names=['','AETHER OVUM','PLANCK SPORE','ANOMALO-01','JET CEPHALON','BOID S
 const modes=['DEEP ABYSS','CYBER GRID','AETHER STREAM','VOID ZERO'];
 const paths=[[8,12,7,25,18,17,32],[6,11,5,10,22,23,26],[4,13,15,20,21,28,14],[19,27,29,16,30,31,24]];
 const desc=['深海　低温の海を気泡が静かに昇る','電脳空間　格子の間を信号が走る','高速水流　重力が光の粒を押し流す','無重力　星屑が軌道を描いて漂う'];
-const H=3600,D=24*H,LIFE=6*D,ADULT=3*D,key='lumina.lineage.1';
+const H=3600,HATCH=300,D=24*H,LIFE=6*D,ADULT=3*D,key='lumina.lineage.1';
 function fresh(m=0,gen=1){
- return {m,gen,f:1,e:82,h:76,q:98,age:0,left:4*H,stamp:Date.now(),cd:[0,0,0],pending:null,
+ return {m,gen,f:1,e:82,h:76,q:98,age:0,hatchSeconds:HATCH,left:HATCH,stamp:Date.now(),cd:[0,0,0],pending:null,
  feeds:[],regular:0,power:0,care:0,joy:0,waterSum:0,genes:0,bond:0,history:[],forms:[1],ended:false}
 }
 function days(v){return 'DAY '+pad(Math.min(6,1+Math.floor(v.age/D)))+'　GEN '+pad(v.gen)}
 function quality(v){return v.age?lim(v.waterSum/v.age):v.q}
 function affinity(v){return lim(.42*quality(v)+.25*v.genes+Math.min(18,v.care*3)+Math.min(15,v.forms.length*2))}
-function interval(v){return v.f===1?4*H:v.f===2?8*H:(v.age<ADULT?14:20)*H}
+function interval(v){return v.f===1?HATCH:v.f===2?8*H:(v.age<ADULT?14:20)*H}
 function restore(v){
+ // Credit time already spent in the previous four-hour incubation period.
+ if(v.gen&&v.f===1&&!v.ended&&!v.hatchSeconds){
+  v.hatchSeconds=HATCH;
+  const incubated=Math.max(0,4*H-v.left);
+  if(incubated>=HATCH){
+   v.f=2;v.left=interval(v)-(incubated-HATCH);
+   if(!v.forms.includes(2))v.forms.push(2)
+  }else v.left=HATCH-incubated
+ }
  if(!v.gen){
  let next={...fresh(v.m),...v,age:Math.min(v.age,ADULT),stamp:Date.now(),forms:[...new Set([1,v.f])]};
  next.waterSum=next.age*next.q;next.left=interval(next);return next
@@ -277,15 +286,21 @@ function finish(v){
  v.history.push({gen:v.gen,f:v.f,age:v.age,forms:v.forms.slice(),quality:Math.round(quality(v)),genes:Math.round(affinity(v)),bond:Math.round(lim(v.joy*6+v.h*.4)),m:v.m});
  if(v===s){init();for(const id of ['full','diet','confirmGen','record','album','guide'])if($(id).open)$(id).close()}
 }
+// Above 36: 8 units per hour. Below 36: 2.5 per hour.
+ // Split at the threshold so the same elapsed time gives the same result offline.
+ function energyAfter(e,seconds){
+  const fast=Math.min(seconds,Math.max(0,e-36)*H/8);
+  return lim(e-8*fast/H-2.5*(seconds-fast)/H)
+ }
 function advance(dt,v=s){
  if(v.ended)return;
  const old=v.f;
  while(dt>0&&v.age<LIFE){
  let d=Math.min(dt,v.left,LIFE-v.age);
  if(v.pending)d=Math.min(d,Math.max(0,v.pending.since+12-v.age));
- const rate=(1-v.genes*.0016)/(H*.94);
+ const rate=7.445*(1-v.genes*.0016)/H;
  v.waterSum+=Math.min(d,v.q/rate)*(v.q+Math.max(0,v.q-d*rate))*.5;
- v.q=lim(v.q-d*rate);v.e=lim(v.e-d/(H*.45));v.h=lim(v.h-d*(1-v.bond*.002)/(H*.72));
+ v.q=lim(v.q-d*rate);v.e=energyAfter(v.e,d);v.h=lim(v.h-5.5*d*(1-v.bond*.002)/H);
  v.age+=d;v.left-=d;v.feeds=v.feeds.filter(p=>v.age-p.age<D);dt-=d;
  v.cd=v.cd.map(a=>Math.max(0,a-d));
  if(v.pending&&v.age>=v.pending.since+12-.001)meal(v);
