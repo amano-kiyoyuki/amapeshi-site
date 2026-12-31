@@ -3,7 +3,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>LUMINA - Digital Bioluminescent Aquarium</title>
-<meta name="description" content="光る生命を育て、記憶を次の世代へ。4つの培養環境と35の生命体が織りなす、音と光のデジタル水槽。">
+<meta name="description" content="光る生命を育て、記憶を次の世代へ。4つの培養環境と53の生命体が織りなす、音と光のデジタル水槽。">
 <meta name="application-name" content="LUMINA">
 <meta name="theme-color" content="#020713">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -17,14 +17,14 @@
 <meta property="og:locale" content="ja_JP">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://amano-kiyoyuki.github.io/amapeshi-site/lumina/">
-<meta property="og:description" content="光る生命を育て、記憶を次の世代へ。4つの培養環境と35の生命体が織りなす、音と光のデジタル水槽。">
+<meta property="og:description" content="光る生命を育て、記憶を次の世代へ。4つの培養環境と53の生命体が織りなす、音と光のデジタル水槽。">
 <meta property="og:image" content="https://amano-kiyoyuki.github.io/amapeshi-site/lumina/lumina-og.png">
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="LUMINAのロゴと、青い光の水槽に舞う虹色の生命体">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="LUMINA - Digital Bioluminescent Aquarium">
-<meta name="twitter:description" content="光る生命を育て、記憶を次の世代へ。4つの培養環境と35の生命体が織りなす、音と光のデジタル水槽。">
+<meta name="twitter:description" content="光る生命を育て、記憶を次の世代へ。4つの培養環境と53の生命体が織りなす、音と光のデジタル水槽。">
 <meta name="twitter:image" content="https://amano-kiyoyuki.github.io/amapeshi-site/lumina/lumina-og.png">
 <meta name="twitter:image:alt" content="LUMINAのロゴと、青い光の水槽に舞う虹色の生命体">
 <script>
@@ -141,8 +141,8 @@ footer{flex-wrap:wrap;gap:4px;font-size:10px;letter-spacing:.4px}
 #age{font:11px/1.6 monospace;color:#b5edff;white-space:pre;letter-spacing:.65px}
 #next{padding:5px 10px;border-radius:16px;font-size:11px;color:#92f5ff;margin-top:-5px}
 #mode{line-height:1.85}
-#grid{grid-template-columns:repeat(7,1fr)}
-#grid button:nth-child(n+33){border-color:#ba85fa}
+#grid{grid-template-columns:repeat(8,1fr)}
+
 #record,#diet,#confirmGen,#memory{max-height:86svh;overflow:auto;background:linear-gradient(150deg,#102849,#030d22 78%);border-color:#407fa2}
 #memory{text-align:center;font-size:12px}#memory h2{font:500 17px Arial;letter-spacing:2px}
 #dustSky{width:100%;aspect-ratio:1.8;cursor:default;margin:8px 0}
@@ -166,19 +166,20 @@ body:has(dialog[open]){overflow:hidden}
 #sound[aria-pressed=true]{color:#6dffff;border-color:#39e3ff85;box-shadow:inset 0 0 12px #00afff33}
 @media(display-mode:standalone){body{min-height:100dvh}main{max-width:min(93vw,calc(100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom) - 247px))}}
 @media(max-height:610px){main{max-width:93vw!important}}
+#boot{padding:8% 5%;font-size:14px;overflow:auto}#boot a{display:block;color:#7defff;border:1px solid #4985ba;padding:9px 0;border-radius:10px;margin-top:16px}
 </style></head><body>
 <main>
 <header><div class="flex"><svg viewBox="0 0 32 32"><path d="M16 1 29 8.5V23L16 31 3 23V8.5Z M3 8.5 16 16 29 8.5 M16 16V31 M9 12 22 5 M9 5 22 12V26"/></svg><strong>LUMINA</strong></div>
 <div class="flex"><button id="sound" aria-label="音をオン"><svg viewBox="0 0 24 24"><path d="M3 9H7L12 5V19L7 15H3Z"/><path id="speaker" d="M16 10l5 5m0-5-5 5"/></svg></button><button id="help" aria-label="遊び方"><svg viewBox="0 0 24 24"><path d="M8 8a4 4 0 1 1 6 3.5Q12 12.5 12 15M12 19v.4" stroke-width="2"/></svg></button></div></header>
 <div class="row"><div class="flex"><small id="num"></small><div><b id="species"></b><span id="code"></span></div></div><time id="age"></time></div>
-<div id="tank"><canvas id="water" width="1200" height="1200" aria-label="光の水槽。タップで波動" tabindex="0"></canvas><div id="boot">水槽を起動しています。<br>このまま動かない場合は、ファイルのプレビューを閉じ、ゲームのURLをSafariで開いてください。</div><div role="status"  id="toast"></div></div>
+<div id="tank"><canvas id="water" width="1200" height="1200" aria-label="光の水槽。タップで波動" tabindex="0"></canvas><div id="boot"><small>LUMINA</small><br>水槽を準備しています。</div><div role="status"  id="toast"></div></div>
 <section><div id="meters"></div><nav>
 <button id="feed"><svg viewBox="0 0 24 24"><path d="M9 2Q9 9 2 9Q9 9 9 16Q9 9 16 9Q9 9 9 2Z"/><circle cx="18" cy="16" r="2.6"/><circle cx="8" cy="20" r="1"/><circle cx="20" cy="5" r="1"/></svg>エサ</button>
 <button id="pulse"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="15" rx="10" ry="5"/><ellipse cx="12" cy="14" rx="5" ry="2.5"/><path d="M12 3q-4 6 0 6q4 0 0-6Z"/></svg>波動</button>
 <button id="clean"><svg viewBox="0 0 24 24"><path d="M13 6 10 2Q3 11 3 15a7 7 0 0 0 14 0M7 15q0 3 3 3M18 3q0 5-5 5 5 0 5 5 0-5 5-5-5 0-5-5Z"/></svg>浄化</button>
 <button id="slot"><svg viewBox="0 0 24 24"><path d="M2 7 12 2 22 7 12 12Z M2 12 12 17 22 12M2 17 12 22 22 17"/></svg>SLOT</button>
 <button id="book"><svg viewBox="0 0 24 24"><path d="M12 6Q7 3 2 5V19Q7 17 12 20Q17 17 22 19V5Q17 3 12 6V20 M5 9l4 1 M15 10l4-1"/></svg>図鑑</button></nav></section><footer><span id="mode"></span><button id="next">系譜 ›</button></footer></main>
-<dialog id="manager" aria-label="培養スロット">
+<dialog id="manager"  aria-label="培養スロット">
 <header><h3>培養スロット</h3><button id="dismiss">閉じる</button></header>
 <div id="list"></div>
 <div id="choice"><small id="targetSlot"></small><h2>培養環境を選ぶ</h2>
@@ -189,7 +190,7 @@ body:has(dialog[open]){overflow:hidden}
 <dialog id="full"><small>ENERGY　 /　95+</small><h3>今は満腹のようだ（過剰投与注意）</h3>追加の光粒は吸収できません。与えると水質が18低下します。<button id="cancelFeed">今回はやめる</button><button class="release" id="force">それでも与える</button></dialog>
 <dialog id="diet"><small>NUTRITION　/　栄養</small><h3>光粒を選ぶ</h3>
 <button id="normal">通常食　＋19　<span>水質 −4</span></button><button id="rich">高エネルギー食　＋35　<span>水質 −10</span></button>
-<p>直近24時間の食事と投与の間隔が進化を左右します。</p><button id="notNow">閉じる</button></dialog>
+<p>直近24時間の食事と波動のバランスが進化を左右します。</p><button id="notNow">閉じる</button></dialog>
 <dialog id="record"><header><h3>系譜と育成記録</h3><button id="closeRecord">閉じる</button></header>
 <small id="recordId"></small><div id="metrics"></div><div id="past"></div>
 <p id="maturity"></p><button id="succeed">NEW GENERATION　世代交代</button></dialog>
@@ -197,15 +198,16 @@ body:has(dialog[open]){overflow:hidden}
 <dialog id="memory" aria-label="メモリアル"><small>✦　MEMORIAL　✦</small><h2 id="lastName"></h2><div id="lastAge"></div><canvas id="dustSky" width="720" height="400"></canvas><p id="farewell"></p><button id="inherit"></button><button id="otherSlot">SLOT　ほかの個体を見る</button></dialog>
 <dialog id="guide"><h3>LUMINA　光の水槽</h3>
 <p>最初のタップで水槽の音楽が始まります。右上のスピーカーで音楽と鳴き声をまとめて切り替えられます。消音設定はこのブラウザに保存されます。</p>
-<p>誕生した日は DAY 01。満3日で成熟し、満6日で光に還ります。成長の節目は数時間から約1日ごとに訪れます。閉じている間も3つの水槽すべてで時間が進みます。</p>
+<p>卵は5分で孵化します。最初の食事と波動から進化が分岐します。原則、満3日で成熟し満6日で光に還ります。短命種にはごきげんと寿命の特別な条件があります。成長の節目は数時間から約1日ごとに訪れます。閉じている間も3つの水槽すべてで時間が進みます。</p>
 <p>エサは20秒、浄化は30秒、波動は15秒で回復。満腹時の追加は水質だけを18下げます。水槽のタップには待機中も反応しますが、ごきげんが上がるのは波動の回復後です。</p>
 <p>水質が落ちると光と泳ぎが弱まります。水槽下の「系譜」で平均水質や食事、先代の記録を確認できます。成熟後はここから世代交代もできます。</p>
 <p>継承適性は平均水質、浄化回数、発見した姿、親の適性で決まります。適性は水の汚れを、絆はごきげんの低下を抑えます。入れ替わった卵の環境は親と同じです。</p>
 <p>寿命後はメモリアルで次の卵を迎えるまで待機します。RELEASEを選ぶと、そのSLOTの系譜も消去されます。図鑑は全SLOT共通。</p>
 <button id="closeGuide">水槽に戻る</button></dialog>
-<dialog id="album" aria-label="光の生物図鑑"><header><div>光の生物図鑑　<small id="count"></small></div><button id="shut">閉じる</button></header><div id="meter"><div id="progress"></div></div><div id="grid"></div><article id="entry"><canvas width="840" height="300" id="portrait"></canvas><small id="label"></small><h3 id="bio"></h3><p id="trait"></p><small>進化のヒント</small><p id="hint"></p></article></dialog>
+<dialog id="album" aria-label="光の生物図鑑"><header><div>光の生物図鑑　<small id="count"></small></div><button id="shut">閉じる</button></header><div id="meter"><div id="progress"></div></div><div id="grid"></div><article id="entry"><canvas width="840" height="300" id="portrait"></canvas><small id="label"></small><h3 id="bio"></h3><p id="trait"></p><button hidden style="padding:7px 12px;margin:0 8px 6px 0;font-size:12px" id="classicSwitch"></button>
+<small>進化のヒント</small><p id="hint"></p></article></dialog>
 <script>
-window.addEventListener('error',function(e){var el=document.getElementById('boot');el.hidden=false;el.textContent='水槽の起動に失敗しました。Safariで再読み込みしてください。 '+(e.message||'')+' / '+e.lineno})
+window.addEventListener('error',function(e){var el=document.getElementById('boot');el.hidden=false;el.textContent='水槽の起動に失敗しました。ページを再読み込みしてください。 '+(e.message||'')+' / '+e.lineno})
 </script><script>
 (()=>{
 'use strict';
@@ -213,69 +215,113 @@ const $=id=>document.getElementById(id), C=$('water'),ctx=C.getContext('2d'),{si
 let g=ctx;
 const ratio=innerWidth<600?1.2:1.75;
 C.width=C.height=600*ratio;
-const names=['','AETHER OVUM','PLANCK SPORE','ANOMALO-01','JET CEPHALON','BOID SWARM','VECTOR PARADE','ABYSS TITAN','PHANTOM VEIL','GLITCH HORROR','FRACTAL IRIS','PRISM BASTION','PLASMA MORPH','SINE SERPENT','OUROBOROS INFINITY','ARC LIGHTNING','STELLAR BURST','SINGULARITY CORE','DARK MATTER','PHASE SHIFT','AEGIS PULSE','VORTEX DRILL','CYBER SENTINEL','FOURIER EPICYCLE','COSMIC LEVIATHAN','HELIX STRAND','MANDALA KALEIDO','QUANTUM TWIN','SONIC OSCILLATOR','CONSTELLATION','CHRONO RIFT','MOBIUS ECHO','ORBITAL MEDUSA','GEMINI SYMBIONT','ANCESTRAL ARCHON','NEBULA SERAPH'];
+const names=['','AETHER OVUM','PLANCK SPORE','ANOMALO-01','JET CEPHALON','BOID SWARM','VECTOR PARADE','ABYSS TITAN','PHANTOM VEIL','GLITCH HORROR','FRACTAL IRIS','MONOLITH ROCK','MITOSIS CELL','SINE SERPENT','OUROBOROS INFINITY','ARC LIGHTNING','SUPERNOVA BURST','SINGULARITY CORE','DARK MATTER','PHASE SHIFT','AEGIS PULSE','VORTEX DRILL','CYBER SENTINEL','FOURIER EPICYCLE','COSMIC LEVIATHAN','HELIX STRAND','PRISM SPECTRUM','QUANTUM TWIN','HOPPING PIXEL','EPHEMERAL SPARK','CHRONO RIFT','MOBIUS ECHO','ORBITAL MEDUSA'];
+// Index, name, observation, evolution hint, energy / temperament / waste, voice, branch.
+const deepForms=[
+[33,'GEMINI SYMBIONT','親の記憶と子の光が寄り添い、同じ潮に乗って泳ぐ。','GEN 02以降、生後24時間以上。波動3回以上、ごきげん60以上。',[1.02,.9,1],[573,.19,1.06],v=>v.gen>=2&&v.age>=D&&v.joy>=3&&v.h>=60],
+[34,'ANCESTRAL ARCHON','歴代の水槽の記憶が黄金の刻印となって、ゆっくり公転する。','GEN 02以降で成熟。継承適性45以上、浄化2回以上、現在と平均の水質65以上。',[.94,.89,.95],[263,.22,1.57],v=>v.gen>=2&&v.age>=ADULT&&v.genes>=45&&v.care>=2&&v.q>=65&&quality(v)>=65],
+[35,'NEBULA SERAPH','三代以上にわたって結ばれた記憶が、銀河を抱く翼になる。','GEN 03以降で成熟。適性52以上、通常食と高エネルギー食を各2回以上。平均水質70以上、現在75以上。',[1,.87,.91],[403,.12,1.76],v=>v.gen>=3&&v.age>=ADULT&&v.genes>=52&&v.regular>=2&&v.power>=2&&quality(v)>=70&&v.q>=75],
+[36,'STATIC GLITCH','走査線の間に数千の断片が寄り集まり、数瞬ごとに位置と波形を変える。','CYBER GRIDで水質を30未満まで落とす。',[1.04,1.1,1.09],[751,.43,.57],v=>v.m===1&&v.q<30],
+[37,'PHANTOM GLASS','光をほとんど反射しない透明な殻。波動を受けると稜線だけが浮き出す。','VOID ZEROで水質90以上、直近の波動と食事を同じ回数に。',[.89,1.07,.94],[889,.04,1.48],(v,b)=>v.m===3&&v.q>=90&&b==='even'],
+[38,'BENTHIC CRAWLER','一対ずつずらして脚を運び、砂底の光粒を拾い歩く。','DEEP ABYSSで水質30〜59、エネルギー40未満。',[.93,.97,1.04],[312,.21,.89],v=>v.m===0&&v.q>=30&&v.q<60&&v.e<40],
+[39,'NEON GARDEN EEL','水底に群生し、振動を感じると順番に穴へ隠れる。タップで観察できる。','FORM 38 または 08 から、波動を食事より多く送り、水質45以上。',[.98,1.04,.98],[680,.08,.77],(v,b)=>[38,8].includes(v.f)&&v.q>=45&&b==='play'],
+[40,'LUMINOUS CORAL','根を張り、時間とともに枝先に新しい光点を宿す。浄化の光に共鳴する。','FORM 12 または 39 で浄化を経験し、平均水質55以上、現在80以上。',[.84,.88,.9],[410,.09,1.64],v=>[12,39].includes(v.f)&&v.care&&quality(v)>=55&&v.q>=80],
+[41,'SLUDGE LURKER','濁りを栄養に変える。汚れるほど加速し、鱗が土色から紫に輝く。','深海で水質30未満。ほかの環境では平均水質45未満かつ通常食寄りに。',[.9,.93,1.13],[218,.36,1.26],(v,b)=>v.m===0&&v.q<30||quality(v)<45&&b==='food'],
+[42,'ABYSSAL GAZER','巨大な虹彩で水面を見張る。タップした位置に瞳孔が追従する。','DEEP ABYSSで波動4回以上、ごきげん70以上、水質60以上。',[1.01,.91,1],[454,.14,1.21],v=>v.m===0&&v.joy>=4&&v.h>=70&&v.q>=60],
+[43,'VOID MAW','開いた口が光の粒子と環状の泡を引き寄せる。大食いで腹が減りやすい。','VOID ZEROで高エネルギー食を2回以上与え、直近の食事を高エネルギー寄りに。',[1.16,.93,1.1],[184,.4,1.13],(v,b)=>v.m===3&&v.power>=2&&b==='rich'],
+[44,'COSMIC SILHOUETTE','黒い鱗の内側だけに星雲が広がる。体が揺れても星々は別の速さで巡る。','FORM 18・19・37・43 から、平均水質50以上で現在の水質70以上。',[.94,.96,.93],[274,.06,1.55],v=>[18,19,37,43].includes(v.f)&&quality(v)>=50&&v.q>=70],
+[45,'STRIDER DADDY','針ほど細い脚で壁と床の境を越え、脚先を交互に置いて進む。','FORM 11・28・38 で通常食を多く与え、水質40以上。',[.96,1.02,.99],[537,.25,.82],(v,b)=>[11,28,38].includes(v.f)&&v.q>=40&&b==='food'],
+[46,'AETHER MEDUSA','透明な傘が閉じるたびに浮上し、触手が長く尾を引く。','AETHER STREAMで水質85以上、直近の波動と食事を同じ回数に。',[.95,.92,.96],[594,.07,1.38],(v,b)=>v.m===2&&v.q>=85&&b==='even'],
+[47,'CYBER MANTA','光の格子が翼の付け根から端へと波打ち、水中を滑空する。','CYBER GRIDで高エネルギー食を2回以上与え、エネルギー70以上。',[1.08,.97,1.04],[388,.18,1.07],v=>v.m===1&&v.power>=2&&v.e>=70],
+[48,'CHRONO PENDULUM','規則的な振り子の往復に合わせて、歯車と小さな針が時を刻む。','FORM 22・23・30 で水質50以上。',[.93,.95,.96],[619,.29,.76],v=>[22,23,30].includes(v.f)&&v.q>=50],
+[49,'PHOTON BUTTERFLY','四枚の光翼を素早く開閉し、短い旋回を繰り返して舞い上がる。','AETHER STREAMで波動を多めに。ごきげん75以上、水質55以上。',[1.07,1.08,.96],[875,.11,.68],(v,b)=>v.m===2&&b==='play'&&v.h>=75&&v.q>=55],
+[50,'MAGNETIC DIPOLE','二つの磁極が反転するたび、光の磁力線がしなやかに組み替わる。','FORM 05・06・27・47 で波動を食事より多くし、エネルギー45以上。',[1.04,.96,.97],[512,.26,1.01],(v,b)=>[5,6,27,47].includes(v.f)&&b==='play'&&v.e>=45],
+[51,'HARMONIC BLOB','音の高さごとに異なる方向へ膜が振動する。音をオンにしてタップすると鳴き声の形が見える。','FORM 03・10・12・46 で波動を3回以上、ごきげん65以上。',[1,1.05,.98],[667,.33,1.31],v=>[3,10,12,46].includes(v.f)&&v.joy>=3&&v.h>=65],
+[52,'ABYSSAL DRAGON','うねる背骨から光のたてがみが立ち上がる。二本の長いひげが水流を読む。','FORM 07・13・14・17・42 から、高エネルギー食を2回以上。平均水質55以上、エネルギー65以上。',[1.1,.89,1.04],[196,.32,1.58],v=>[7,13,14,17,42].includes(v.f)&&v.power>=2&&quality(v)>=55&&v.e>=65],
+[53,'GENESIS OMEGA','五十三の光が一つの核を囲み、世代の記憶を幾何学の翼に変える。','01〜52を発見、またはGEN 05以降。成熟後の判定で水質・エネルギー・ごきげんをすべて75以上に。',[.85,.84,.86],[349,.12,1.92],v=>v.age>=ADULT&&(v.gen>=5||names.slice(1,53).every((_,i)=>seen.has(i+1)))&&Math.min(v.e,v.h,v.q)>=75]
+];
+for(const [id,n] of deepForms)names[id]=n;
+const precedence=[53,35,34,40,44,48,50,51,52,39,45,33,36,41,37,38,42,43,46,47,49];
+
 const modes=['DEEP ABYSS','CYBER GRID','AETHER STREAM','VOID ZERO'];
-const paths=[[8,12,7,25,18,17,32],[6,11,5,10,22,23,26],[4,13,15,20,21,28,14],[19,27,29,16,30,31,24]];
+const paths=[[8,12,7,25,18,17,32],[11,6,5,10,22,23,26],[4,13,15,28,21,20,14],[19,27,16,29,30,31,24]];
 const desc=['深海　低温の海を気泡が静かに昇る','電脳空間　格子の間を信号が走る','高速水流　重力が光の粒を押し流す','無重力　星屑が軌道を描いて漂う'];
 const H=3600,HATCH=300,D=24*H,LIFE=6*D,ADULT=3*D,key='lumina.lineage.1';
 function fresh(m=0,gen=1){
  return {m,gen,f:1,e:82,h:76,q:98,age:0,hatchSeconds:HATCH,left:HATCH,stamp:Date.now(),cd:[0,0,0],pending:null,
- feeds:[],regular:0,power:0,care:0,joy:0,waterSum:0,genes:0,bond:0,history:[],forms:[1],ended:false}
+ residence:0,cells:1,pulses:[],tended:0,feeds:[],regular:0,power:0,care:0,joy:0,waterSum:0,genes:0,bond:0,history:[],forms:[1],ended:false}
 }
 function days(v){return 'DAY '+pad(Math.min(6,1+Math.floor(v.age/D)))+'　GEN '+pad(v.gen)}
 function quality(v){return v.age?lim(v.waterSum/v.age):v.q}
 function affinity(v){return lim(.42*quality(v)+.25*v.genes+Math.min(18,v.care*3)+Math.min(15,v.forms.length*2))}
-function interval(v){return v.f===1?HATCH:v.f===2?8*H:(v.age<ADULT?14:20)*H}
-function restore(v){
- // Credit time already spent in the previous four-hour incubation period.
- if(v.gen&&v.f===1&&!v.ended&&!v.hatchSeconds){
-  v.hatchSeconds=HATCH;
-  const incubated=Math.max(0,4*H-v.left);
-  if(incubated>=HATCH){
-   v.f=2;v.left=interval(v)-(incubated-HATCH);
-   if(!v.forms.includes(2))v.forms.push(2)
-  }else v.left=HATCH-incubated
- }
- if(!v.gen){
- let next={...fresh(v.m),...v,age:Math.min(v.age,ADULT),stamp:Date.now(),forms:[...new Set([1,v.f])]};
- next.waterSum=next.age*next.q;next.left=interval(next);return next
- }
- return v
+// Energy use, mood decay and waste load relative to the 8-hour baseline.
+const ecology=[null,
+ [1,1,1],[.94,1,.96],[1,1.02,.96],[1.09,.96,1],[1.04,.88,1.05],[1,.92,.97],[1.1,.95,1.08],[.92,1.04,.93],
+ [1.03,1.12,1.08],[.98,.94,.96],[.9,.89,.95],[1.02,1.04,1.01],[1.08,.95,.98],[1.01,.9,.96],[1.1,1.07,1],[1.09,1.02,1.04],
+ [1.05,.94,.92],[.91,.97,.96],[1.03,1.08,1],[1.07,.91,1.03],[1.08,.97,1.02],[.96,.98,.93],[.95,1.02,.99],[1.01,.87,.94],
+ [.99,.96,.97],[1.02,.91,.95],[1.03,.9,1.01],[1.06,1.03,.99],[.96,1.55,1.03],[.93,.93,.94],[.98,.92,.93],[.97,.88,.92]
+];
+function physiology(id){
+ const [e,h,q]=ecology[id];
+ return '消費 '+Math.round(e*100)+'%　気分低下 '+Math.round(h*100)+'%　汚れ '+Math.round(q*100)+'%'
+}
+function interval(v){return v.f===1?HATCH:v.age<6*H?8*H:(v.age<ADULT?14:20)*H}
+function bias(v){
+ const meals=v.feeds.filter(p=>v.age-p.age<D),rich=meals.filter(p=>p.rich).length;
+ const waves=v.pulses.filter(a=>v.age-a<D).length;
+ if(!waves&&!meals.length&&v.age-v.tended>=6*H)return 'idle';
+ if(waves>meals.length)return 'play';
+ if(meals.length>waves)return rich*2>=meals.length?'rich':'food';
+ return 'even'
 }
 function evolve(v=s){
- const {e,q,h,f,m,gen,age}=v,r=paths[m],i=r.indexOf(f),avg=quality(v);
- if(f===1)return 2;
- if(f===2)return e>=21?3:2;
- if(q<28)return 9;
- if(e<23)return 2;
- if(age>=ADULT&&gen>=3&&v.genes>=52&&v.power>=2&&v.regular>=2&&avg>=70&&q>=75)return 35;
- if(age>=ADULT&&gen>=2&&v.genes>=45&&v.care>=2&&avg>=65&&q>=65)return 34;
- if(age>=D&&gen>=2&&v.joy>=3&&h>=60)return 33;
- const energy=e+v.genes*.05,good=h+v.bond*.06;
- if(i>=4&&energy>=80&&good>=75&&q>=82&&avg>=65&&v.care>=1)return r[6];
- if((i===0||i===1)&&q>=75&&energy>=60&&v.care>0)return r[4];
- if((i===2||i===3)&&good>=70&&q>=60&&v.regular>=2)return r[5];
- if(q<60||avg<55)return r[0];
- if(energy<56)return r[1];
- const rich=v.feeds.filter(p=>p.rich).length;
- if(rich*2>v.feeds.length||v.feeds.length>=3&&v.feeds[v.feeds.length-1].age-v.feeds[v.feeds.length-3].age<6*H)return r[2];
- return r[3]
+ const {f,m,age,q,h,e,gen}=v,r=paths[m],i=r.indexOf(f),avg=quality(v),b=bias(v);
+ if(f===1){
+ if(!v.joy&&!v.feeds.length)return 2;
+ if(b==='play')return r[3];
+ if(b==='rich')return r[2];
+ if(b==='food')return r[1];
+ return 3
+ }
+ for(const id of precedence){
+ // Keep mature lineages accessible before matching broader habitat rules.
+ if(id===40){
+  if(b!=='idle'&&gen>=2&&age>=D&&(i===4||i===5||i===6)&&avg>=62&&q>=62&&h+v.bond*.08>=64&&e+v.genes*.08>=55)return r[6];
+ }
+ if(deepForms[id-33][6](v,b))return id
+ }
+ if(q<15&&avg<50)return 9;
+ if(q<30||avg<48||b==='idle')return r[0];
+
+ if((i===0||i===1)&&v.care&&q>=68&&avg>=50&&e>=40)return r[4];
+ if((i===2||i===3)&&h>=62&&avg>=54&&q>=48&&(v.joy>=3||v.power>=2))return r[5];
+ if(e<22)return 2;
+ if(b==='play'&&h>=42)return r[3];
+ if(b==='rich'||v.power>v.regular&&b==='even')return r[2];
+ if(b==='food'||b==='play')return r[1];
+ if(b==='even'&&v.joy&&v.regular+v.power)return 3;
+ return r[1]
 }
-function hint(id){
- if(id<=3)return ['','環境を選び、新しい系譜を始める。','FORM 01 を見守る。','FORM 02 のエネルギーを21以上に保つ。'][id];
- if(id===9)return 'FORM 03 以降で水質が28未満。';
- if(id===33)return 'GEN 02 以降。生後24時間以上、波動3回以上、ごきげん60以上。';
- if(id===34)return 'GEN 02 以降の成熟個体。継承適性45以上、浄化2回以上、水質と平均水質がともに65以上。';
- if(id===35)return 'GEN 03 以降の成熟個体。継承適性52以上、両方のエサを各2回以上、平均水質70以上、現在の水質75以上。';
+function hint(id){if(id>=33)return deepForms[id-33][3];
+ if(id===1)return '新しい環境で培養を始める。';
+ if(id===2)return '最初の5分を静かに見守る。空腹時に戻ることもある。';
+ if(id===3)return 'エサの回数と波動の回数をそろえる。';
+ if(id===9)return '平均水質50未満で、現在の水質も15未満。';
  const m=paths.findIndex(r=>r.includes(id)),r=paths[m],n=r.indexOf(id);
  const via=(a,b)=>'FORM '+pad(r[a])+' または '+pad(r[b])+' から、';
  return modes[m]+' ｜ '+[
- '水質28〜59、または平均水質55未満。','澄んだ水でエネルギーを56未満に。','澄んだ水でエネルギー56以上、直近24時間の半数超を高エネルギー食にするか、6時間以内に3食。','澄んだ水でエネルギー56以上、通常食を多めに。',
- via(0,1)+'浄化経験あり、水質75以上、エネルギー60以上。',via(2,3)+'通常食2回以上、ごきげん70以上、水質60以上。',via(4,5)+'浄化経験あり、平均水質65以上、水質82以上、エネルギー80以上、ごきげん75以上。'
- ][n]+' 継承補正あり。世代限定種と上位進化を優先。'
+ '平均水質48未満、現在の水質30未満、または長く静かに放置。汚れが深刻な場合は別の姿になる。',
+ '波動よりエサを多くし、通常食を半数より多くする。',
+ '波動よりエサを多くし、高エネルギー食を半数以上にする。',
+ 'エサより波動を多く送る。孵化後ならごきげん42以上。',
+ via(0,1)+'浄化経験あり、水質68以上、平均50以上、エネルギー40以上。',
+ via(2,3)+'ごきげん62以上、水質48以上、平均54以上。波動3回か高エネルギー食2回以上。',
+ via(4,5)+'GEN 02・生後24時間以降。水質と平均62以上、絆補正後のごきげん64以上、適性補正後のエネルギー55以上。'
+ ][n]+(n>=1&&n<=3?' 孵化時にも出会える。':'')
 }
+// Integrate across the thresholds so a closed tab and an active tab agree.
 function meal(v){
- const p=v.pending;if(!p)return;
+ const p=v.pending;if(!p)return;v.tended=v.age;
  if(p.excess)v.q=lim(v.q-18);
  else{v.e=lim(v.e+(p.rich?35:19));v.q=lim(v.q-(p.rich?10:4));v[p.rich?'power':'regular']++;v.feeds.push({age:v.age,rich:!!p.rich})}
  v.pending=null
@@ -296,16 +342,32 @@ function advance(dt,v=s){
  if(v.ended)return;
  const old=v.f;
  while(dt>0&&v.age<LIFE){
+ const [metabolism,temper,waste]=ecology[v.f];
+ const rate=7.445*(1-v.genes*.0016)*waste/H;
+ const moodRate=5.5*(1-v.bond*.002)*temper/H;
  let d=Math.min(dt,v.left,LIFE-v.age);
  if(v.pending)d=Math.min(d,Math.max(0,v.pending.since+12-v.age));
- const rate=7.445*(1-v.genes*.0016)/H;
+ const fragile=v.f===29&&!v.legacy29;
+ if(fragile)d=Math.min(d,Math.max(0,12*H-v.residence),Math.max(0,(v.h-25)/moodRate));
+ if(v.f===12){
+ const clear=lim((v.q-78)/rate,0,d),poor=d-lim((v.q-55)/rate,0,d);
+ v.cells=lim(lim(v.cells+clear/1200,1,12)-poor/240,1,12)
+ }
  v.waterSum+=Math.min(d,v.q/rate)*(v.q+Math.max(0,v.q-d*rate))*.5;
- v.q=lim(v.q-d*rate);v.e=energyAfter(v.e,d);v.h=lim(v.h-5.5*d*(1-v.bond*.002)/H);
- v.age+=d;v.left-=d;v.feeds=v.feeds.filter(p=>v.age-p.age<D);dt-=d;
+ v.q=lim(v.q-d*rate);v.e=energyAfter(v.e,d*metabolism);v.h=lim(v.h-d*moodRate);
+ v.age+=d;v.residence+=d;v.left-=d;dt-=d;
+ v.feeds=v.feeds.filter(p=>v.age-p.age<D);v.pulses=v.pulses.filter(a=>v.age-a<D);
  v.cd=v.cd.map(a=>Math.max(0,a-d));
  if(v.pending&&v.age>=v.pending.since+12-.001)meal(v);
- if(v.age>=LIFE){finish(v);return}
- if(v.left<=0){v.f=evolve(v);discover(v.f);if(!v.forms.includes(v.f))v.forms.push(v.f);v.left=interval(v)}
+ if(v.age>=LIFE-.00001||(fragile&&(v.h<=25.00001||v.residence>=12*H-.00001))){
+ v.cause=fragile?(v.h<=25.00001?'ごきげんの低下':'短い寿命を全うしました'):'寿命';finish(v);return
+ }
+ if(v.left<=.000001){
+ const before=v.f;
+ v.f=evolve(v);
+ if(before!==v.f){delete v.legacy29;v.residence=0;v.cells=1}
+ discover(v.f);if(!v.forms.includes(v.f))v.forms.push(v.f);v.left=interval(v)
+ }
  }
  if(v===s&&active>=0&&old!==v.f){init();burst(300,290,60);message('進化　'+names[v.f]);voice(2)}
 }
@@ -319,6 +381,27 @@ function clock(){
 }
 let slots=[null,null,null],active=-1,seen=new Set(),selected=1,ok=true,tid;
 function valid(v){return v&&Number.isInteger(v.f)&&names[v.f]&&Number.isInteger(v.m)&&modes[v.m]&&(v.ended||v.left>0&&v.left<=D)&&['age','stamp','e','h','q','left'].every(k=>Number.isFinite(v[k]))}
+function restore(v){
+ const hadGen=v.gen; if(!Array.isArray(v.pulses)){
+  if(v.f===29)v.legacy29=true;
+  v={...fresh(v.m),tended:v.age,...v,pulses:[]};
+  if(!hadGen)delete v.gen
+ }
+ // Credit time already spent in the previous four-hour incubation period.
+ if(v.gen&&v.f===1&&!v.ended&&!v.hatchSeconds){
+  v.hatchSeconds=HATCH;
+  const incubated=Math.max(0,4*H-v.left);
+  if(incubated>=HATCH){
+   v.f=2;v.left=interval(v)-(incubated-HATCH);
+   if(!v.forms.includes(2))v.forms.push(2)
+  }else v.left=HATCH-incubated
+ }
+ if(!v.gen){
+ let next={...fresh(v.m),...v,age:Math.min(v.age,ADULT),stamp:Date.now(),forms:[...new Set([1,v.f])]};
+ next.waterSum=next.age*next.q;next.left=interval(next);return next
+ }
+ return v
+}
 try{
  const db=JSON.parse(localStorage.getItem(key)||localStorage.getItem('lumina.v3'));
  if(db&&Array.isArray(db.slots)){
@@ -364,57 +447,60 @@ function ui(){
  $('code').textContent='LUM / '+['AB','CG','AS','VZ'][s.m]+'–'+pad(s.f);
  $('mode').textContent=signal()+(ok?'':'・保存不可');
  $('next').textContent='系譜  ›';
+ if(s.f===29&&!s.legacy29&&!s.ended)$('mode').textContent='短命種 ｜ 最長12時間・ごきげん25以下で消滅';
+ if(s.f===12&&!s.ended)$('mode').textContent+=' · '+Math.floor(s.cells)+'細胞';
  document.querySelectorAll('em').forEach((el,i)=>{const v=Math.round([s.e,s.h,s.q][i]);el.textContent=v;el.nextSibling.firstChild.style.width=v+'%'})
 }
 // Original procedural soundscape. All event times use the audio clock.
-let ac,on=false,master,music,fx,echo,tail,scheduler,pauseTimer,nextPad=0,nextLight=0,cycleIndex=0;
-let muted=false;
+let ac,master,music,fx,echo,scheduler,nextPad=0,nextLight=0,cycleIndex=0;
+let on=false,muted=false,interacted=false,prepared=false,suspendJob,attempt=0;
 try{muted=localStorage.getItem('lumina.silent')==='yes'}catch{}
 function indicator(){
- $('speaker').setAttribute('d',on?'M16 9q3 3 0 6M19 6q6 6 0 12':'M16 10l5 5m0-5-5 5');
- $('sound').setAttribute('aria-pressed',String(on));
- $('sound').setAttribute('aria-label',on?'BGMと効果音を消音':'BGMと効果音をオン')
+ const audible=on&&!muted&&ac&&ac.state==='running';
+ $('speaker').setAttribute('d',audible?'M16 9q3 3 0 6M19 6q6 6 0 12':'M16 10l5 5m0-5-5 5');
+ $('sound').setAttribute('aria-pressed',String(!!audible));
+ $('sound').setAttribute('aria-label',audible?'音楽と鳴き声を消音':'音楽と鳴き声を再生')
 }
 function balance(src,pan,out){
  if(!ac.createStereoPanner){src.connect(out);return}
- let p=ac.createStereoPanner();p.pan.value=pan;src.connect(p).connect(out)
+ const p=ac.createStereoPanner();p.pan.value=pan;src.connect(p).connect(out)
 }
-function setupSound(){
- ac=new (window.AudioContext||window.webkitAudioContext)();
+function prime(ctx){
+ const running=ctx.resume();
+ const silent=ctx.createBufferSource();
+ silent.buffer=ctx.createBuffer(1,Math.ceil(ctx.sampleRate*.025),ctx.sampleRate);
+ silent.connect(ctx.destination);silent.onended=()=>silent.disconnect();silent.start(0);
+ return running
+}
+function buildGraph(){
  master=ac.createGain();master.gain.value=0;
- const guard=ac.createDynamicsCompressor();guard.threshold.value=-12;guard.ratio.value=5;
+ const guard=ac.createDynamicsCompressor();guard.threshold.value=-13;guard.ratio.value=5;
  master.connect(guard).connect(ac.destination);
- music=ac.createGain();music.gain.value=.63;music.connect(master);
- fx=ac.createGain();fx.gain.value=.84;fx.connect(master);
- // Stereo reverberation from a decaying, low-passed noise impulse.
- tail=ac.createConvolver();
- const buffer=ac.createBuffer(2,Math.floor(3.6*ac.sampleRate),ac.sampleRate);
- for(let ch=0;ch<2;ch++){
- let a=buffer.getChannelData(ch),v=0;
- for(let j=0;j<a.length;j++){
- v=.76*v+.24*(random()*2-1);
- a[j]=v*(1-j/a.length)**3*Math.min(1,j/960)
- }}
- tail.buffer=buffer;
- const wet=ac.createGain();wet.gain.value=.39;tail.connect(wet).connect(master);
- music.connect(tail);
- const send=ac.createGain();send.gain.value=.32;fx.connect(send).connect(tail);
- echo=ac.createDelay(2);echo.delayTime.value=.73;
- let damp=ac.createBiquadFilter(),feedback=ac.createGain();damp.frequency.value=1500;feedback.gain.value=.29;
- echo.connect(damp).connect(feedback);feedback.connect(echo);feedback.connect(music);
- // Slowly filtered, continuous abyssal current.
- const sea=ac.createBufferSource(),waterNoise=ac.createBuffer(1,ac.sampleRate*7,ac.sampleRate),a=waterNoise.getChannelData(0);
+ spectrumMeter=ac.createAnalyser();spectrumMeter.fftSize=1024;spectrumMeter.smoothingTimeConstant=.64;master.connect(spectrumMeter);
+ fx=ac.createGain();fx.gain.value=1.08;fx.connect(master);
+ music=ac.createGain();music.gain.value=.87;music.connect(master);
+ echo=ac.createDelay(2);echo.delayTime.value=.61;
+ const low=ac.createBiquadFilter(),feedback=ac.createGain(),send=ac.createGain();
+ low.frequency.value=1700;feedback.gain.value=.26;send.gain.value=.31;
+ echo.connect(low).connect(feedback);feedback.connect(echo);feedback.connect(music);fx.connect(send).connect(echo);
+ const sea=ac.createBufferSource(),buf=ac.createBuffer(1,ac.sampleRate*2,ac.sampleRate),a=buf.getChannelData(0);
  for(let i=0;i<a.length;i++)a[i]=random()*2-1;
- sea.buffer=waterNoise;sea.loop=true;
- const swell=ac.createOscillator(),amount=ac.createGain(),low=ac.createBiquadFilter(),level=ac.createGain();
- swell.frequency.value=.043;amount.gain.value=70;low.frequency.value=268;level.gain.value=.105;
- swell.connect(amount).connect(low.frequency);swell.start();sea.connect(low).connect(level).connect(music);sea.start();
- nextPad=ac.currentTime+.04;nextLight=nextPad+2.6
+ sea.buffer=buf;sea.loop=true;
+ const swell=ac.createOscillator(),depth=ac.createGain(),filter=ac.createBiquadFilter(),volume=ac.createGain();
+ swell.frequency.value=.048;depth.gain.value=100;filter.frequency.value=330;volume.gain.value=.11;
+ swell.connect(depth).connect(filter.frequency);swell.start();sea.connect(filter).connect(volume).connect(music);sea.start();
+ nextPad=ac.currentTime+.03;nextLight=nextPad+.5;prepared=true;
+ const context=ac;
+ context.onstatechange=()=>{
+ if(ac!==context)return;
+ if(context.state==='running'&&!muted&&!document.hidden)startMix();
+ else{on=false;clearInterval(scheduler);indicator()}
+ }
 }
 function cloud(freq,start,life,vol,pan,bright=false){
  let o=ac.createOscillator(),v=ac.createGain();
  o.frequency.setValueAtTime(freq,start);o.frequency.exponentialRampToValueAtTime(freq*(.996+random()*.008),start+life);
- const attack=bright?.19:life*.36;
+ const attack=bright?.19:Math.min(3.1,life*.24);
  v.gain.setValueAtTime(.00001,start);v.gain.linearRampToValueAtTime(vol,start+attack);
  v.gain.exponentialRampToValueAtTime(.00001,start+life);
  o.connect(v);balance(v,pan,music);if(bright)v.connect(echo);
@@ -430,14 +516,14 @@ function scheduleSea(){
  const field=shapes[cycleIndex++%4];
  field.forEach((n,i)=>{
  let f=base*n,at=nextPad+.32*i;
- cloud(f,at,22+random()*5,[.083,.061,.045,.031][i],i%2?.25:-.25);
+ cloud(f,at,22+random()*5,[.094,.077,.062,.045][i],i%2?.25:-.25);
  cloud(f*1.003,at+.2,23,.016,i%2?-.55:.55)
  });
  nextPad+=9+random()*2.4
  }
  while(nextLight<now+1.2){
  const n=[2,3,4,4.5,6,8][Math.floor(random()*6)];
- cloud(base*n,nextLight,5+random()*4,.018+random()*.013,random()*1.34-.67,true);
+ cloud(base*n,nextLight,5+random()*4,.031+random()*.015,random()*1.34-.67,true);
  nextLight+=3.4+random()*6
  }
 }
@@ -445,34 +531,50 @@ function fadeTo(level,duration){
  const g=master.gain,now=ac.currentTime,here=g.value;
  g.cancelScheduledValues(now);g.setValueAtTime(here,now);g.linearRampToValueAtTime(level,now+duration)
 }
+function startMix(){
+ if(!prepared||muted||document.hidden||ac.state!=='running')return;
+ if(!on){
+ on=true;fadeTo(.94,.09);scheduleSea();
+ clearInterval(scheduler);scheduler=setInterval(scheduleSea,380);
+ tone(470,770,.23,.055,.07);tone(705,920,.28,.038,.19)
+ }
+ indicator()
+}
 function enableAudio(){
  if(muted||document.hidden)return;
+ clearTimeout(suspendJob);
+ if(on&&ac&&ac.state==='running')return;
+ const token=++attempt;
  try{
- if(!ac)setupSound();
- clearTimeout(pauseTimer);
- if(on&&ac.state==='running')return;
- on=true;indicator();
- const ctx=ac;
- ctx.resume().then(()=>{
- if(!on||document.hidden)return;
- scheduleSea();fadeTo(.88,1.6);
- clearInterval(scheduler);scheduler=setInterval(scheduleSea,420)
- }).catch(()=>{on=false;indicator()})
- }catch{on=false;indicator();message('音声を開始できませんでした')}
+ if(!ac||ac.state==='closed'){
+ prepared=false;on=false;
+ if(navigator.audioSession)try{navigator.audioSession.type='playback'}catch{}
+ ac=new (window.AudioContext||window.webkitAudioContext)()
+ }
+ const context=ac;
+ const promise=prime(context);
+ if(!prepared)buildGraph();
+ startMix();
+ Promise.resolve(promise).then(()=>{if(context===ac&&token===attempt)startMix()}).catch(()=>{if(token===attempt&&!on)indicator()})
+ }catch{
+ if(!prepared&&ac){ac.close().catch(()=>{});ac=null}
+ on=false;indicator();message('右上のスピーカーで再試行してください')
+ }
 }
 function quiet(){
- on=false;indicator();clearInterval(scheduler);clearTimeout(pauseTimer);
- if(!ac)return;
- fadeTo(0,.14);pauseTimer=setTimeout(()=>{if(!on)ac.suspend().catch(()=>{})},180)
+ ++attempt;on=false;indicator();clearInterval(scheduler);clearTimeout(suspendJob);
+ if(!prepared)return;
+ fadeTo(0,.065);suspendJob=setTimeout(()=>{if(!on&&(muted||document.hidden))ac.suspend().catch(()=>{})},100)
 }
-let interacted=false;
 function unlock(e){
- if(e.target.closest&&e.target.closest('#sound'))return;
- interacted=true;if(!muted&&(!on||ac.state!=='running'))enableAudio()
+ const speaker=e.target.closest&&e.target.closest('#sound');
+ if(speaker)return;
+ interacted=true;
+ if(!muted)enableAudio()
 }
-for(const event of ['pointerup','touchend','click','keydown'])document.addEventListener(event,unlock,{capture:true,passive:true});
+for(const event of ['pointerdown','touchstart','pointerup','touchend','click','keydown'])document.addEventListener(event,unlock,{capture:true,passive:true});
 $('sound').onclick=()=>{
- interacted=true;muted=on;
+ interacted=true;muted=!!(on&&ac&&ac.state==='running');
  try{localStorage.setItem('lumina.silent',muted?'yes':'no')}catch{}
  if(muted)quiet();else enableAudio()
 };
@@ -488,7 +590,7 @@ function tone(a,b,d,vol=.07,delay=0){
 }
 function drops(n){for(let i=0;i<n;i++)tone(260+random()*390,950+random()*650,.16,.035,i*.087)}
 // Fundamental, overtone strength and time scale for each form.
-const timbres=[null,[470,.11,1.12],[850,.04,.74],[561,.18,.98],[670,.21,.78],[725,.1,.72],[485,.23,.91],[208,.26,1.48],[506,.05,1.52],[275,.39,.76],[619,.13,1.14],[791,.27,.83],[431,.08,1.23],[368,.14,1.04],[234,.19,1.45],[808,.29,.65],[732,.09,1.19],[180,.31,1.74],[255,.065,1.55],[676,.2,.9],[342,.33,.83],[515,.3,.71],[613,.38,.8],[530,.16,1.21],[293,.14,1.62],[578,.2,.96],[699,.08,1.34],[648,.2,1.03],[443,.09,1.26],[821,.11,1.15],[342,.19,1.34],[535,.17,1.12],[388,.076,1.48],[573,.19,1.06],[263,.22,1.57],[403,.12,1.76]];
+const timbres=[null,[470,.11,1.12],[850,.04,.74],[561,.18,.98],[670,.21,.78],[725,.1,.72],[485,.23,.91],[208,.26,1.48],[506,.05,1.52],[275,.39,.76],[619,.13,1.14],[791,.27,.83],[431,.08,1.23],[368,.14,1.04],[234,.19,1.45],[808,.29,.65],[732,.09,1.19],[180,.31,1.74],[255,.065,1.55],[676,.2,.9],[342,.33,.83],[515,.3,.71],[613,.38,.8],[530,.16,1.21],[293,.14,1.62],[578,.2,.96],[699,.08,1.34],[648,.2,1.03],[443,.09,1.26],[821,.11,1.15],[342,.19,1.34],[535,.17,1.12],[388,.076,1.48]];
 const calls=[
  [[1,1.74,.95],[1.3,1.65,1.15,1.44],[.92,1.22,1.72,1.31],[1.59,1.08,1.34]],
  [[1.21,.96,1.64],[.94,1.42,1.15],[1.4,1.11,1.68,1.39],[1.13,1.54,1.03]],
@@ -511,23 +613,23 @@ function voice(kind){
  o.frequency.setValueAtTime(f*(i%2?1.13:.81),at);
  o.frequency.exponentialRampToValueAtTime(f,at+d*.32);
  o.frequency.exponentialRampToValueAtTime(f*(kind===3?.68:(i%2?.84:1.12)),at+d);
- v.gain.setValueAtTime(.0001,at);v.gain.exponentialRampToValueAtTime(.074,at+.014);v.gain.exponentialRampToValueAtTime(.0001,at+d);
+ v.gain.setValueAtTime(.0001,at);v.gain.exponentialRampToValueAtTime(.105,at+.014);v.gain.exponentialRampToValueAtTime(.0001,at+d);
  o.connect(v);balance(v,lim((x-300)/700,-.38,.38),fx);o.start(at);o.stop(at+d+.025)
  })
 }
 $('help').onclick=()=>$('guide').showModal();$('closeGuide').onclick=()=>$('guide').close();
 let t=0,x,y,vx,vy,ang,fish,trail,nodes,food=[],wave=[],sparks=[],flash=0,jet,turn,hit=0;
-let portal,bolts,elapsed;function init(){reply=swirl=purge=flash=0;wake=[];portal=null;bolts=[];elapsed=0;
+let portal,bolts,elapsed;function init(){walk=wallAngle=0;focusTime=-10;reply=swirl=purge=flash=0;wake=[];portal=null;bolts=[];elapsed=0;
  x=300;y=285;vx=vy=ang=turn=jet=hit=0;trail=[];food=s.pending?[s.pending]:[];wave=[];sparks=[];
  fish=arr(38,()=>({x:x+random()*150-75,y:y+random()*120-60,u:random()*100-50,v:random()*80-40}));
  nodes=arr(18,()=>({r:57,v:0}))
 }
 function burst(a,b,n){for(let i=0;i<n;i++){let p=random()*T,r=random()*160;sparks.push({x:a,y:b,u:r*cos(p),v:r*sin(p),life:1})}}
 let reply=0,swirl=0,wake=[],purge=0,oldDirt=0,spinClock=0,richMeal=false;
-function touch(a,b){
+function touch(a,b){aimX=a;aimY=b;focusTime=t;
  if(active<0||s.ended||reply>1.13)return;
  const free=use(1);if(s.ended)return;
- if(free){s.h=lim(s.h+9);s.joy++}
+ if(free){tone(570,126,.59,.08);s.h=lim(s.h+9);s.joy++;s.pulses.push(s.age);s.tended=s.age}
  wave.push({x:a,y:b,life:1.6});reply=1.5;swirl=hypot(a-x,b-y)<90?1:.18;voice(0);clock()
 }
 function serve(excess){
@@ -547,14 +649,14 @@ $('force').onclick=()=>{$('full').close();serve(true)};
 $('cancelFeed').onclick=()=>$('full').close();
 $('clean').onclick=()=>{
  if(!use(2))return;
- oldDirt=100-s.q;purge=1;
+ s.tended=s.age;oldDirt=100-s.q;purge=1;
  if(s.q<=92)s.care++;
- s.q=100;s.h=lim(s.h+3);hit=1;flash=1;reply=1.5;swirl=.15;burst(x,y,45);voice(2);message('浄化完了');clock()
+ s.q=100;s.h=lim(s.h+3);hit=1;flash=1;reply=1.5;swirl=.15;burst(x,y,45);tone(288,1180,.73,.07);voice(2);message('浄化完了');clock()
 };
 function ledger(){
  clock();if(s.ended)return;
  $('recordId').textContent=days(s)+'　/　'+modes[s.m];
- $('metrics').innerHTML=[['AGE',ageText(s)],['通常食 / 高エネルギー食',s.regular+' / '+s.power],['24時間の食事',s.feeds.length+' 回'],['平均水質',quality(s).toFixed(1)],['浄化（水質92以下）',s.care+' 回'],['波動',s.joy+' 回'],['親からの適性 / 絆',s.genes+' / '+s.bond],['次世代への適性',Math.round(affinity(s))],['この世代の姿',s.forms.map(pad).join(' · ')]].map(([l,r])=>'<div>'+l+'<strong>'+r+'</strong></div>').join('');
+ $('metrics').innerHTML=[['AGE',ageText(s)],['24時間の波動',s.pulses.length+' 回'],['お世話の傾向',({idle:'静観',food:'通常食',rich:'高エネルギー食',play:'波動',even:'均衡'})[bias(s)]],['通常食 / 高エネルギー食',s.regular+' / '+s.power],['24時間の食事',s.feeds.length+' 回'],['平均水質',quality(s).toFixed(1)],['浄化（水質92以下）',s.care+' 回'],['波動',s.joy+' 回'],['親からの適性 / 絆',s.genes+' / '+s.bond],['次世代への適性',Math.round(affinity(s))],['この世代の姿',s.forms.map(pad).join(' · ')]].map(([l,r])=>'<div>'+l+'<strong>'+r+'</strong></div>').join('');
  $('past').innerHTML=s.history.slice().reverse().map(a=>'<article><small>GEN '+pad(a.gen)+'　'+names[a.f]+'</small><br>AGE '+ageText(a)+'　平均水質 '+a.quality+'<br>適性 '+a.genes+'　絆 '+a.bond+'　FORM '+a.forms.map(pad).join(' · ')+'</article>').join('');
  $('maturity').textContent=s.age>=ADULT?'成熟しました。自然な寿命まで育てることもできます。':'満3日で成熟すると世代交代できます。';
  $('succeed').disabled=s.age<ADULT;$('record').showModal()
@@ -578,7 +680,7 @@ function memorial(){
  if($('memory').open)return;
  let last=s.history[s.history.length-1];
  $('lastName').textContent=names[s.f];$('lastAge').textContent='GEN '+pad(s.gen)+'　 /　 AGE '+ageText(s);
- $('farewell').textContent='光は水に還り、記憶は次の卵へ。';
+ $('farewell').textContent=(s.cause?s.cause+'。':'')+'光は水に還り、記憶は次の卵へ。';
  $('inherit').textContent='GEN '+pad(s.gen+1)+'　新しい卵を迎える';
  $('memory').showModal();voice(3);
  const c=$('dustSky').getContext('2d'),start=performance.now();
@@ -702,6 +804,7 @@ function scene(){
  if(s.m===1){X=36*Math.round(a/36);Y=(b+t*(14+22*r))%600;if(r>1.3)line([[X,Y],[X,Y-13]],'#3effce9c')}
  else if(s.m===2){Y=(b+t*(80+97*r))%600;X=(a+Y*.28)%600;line([[X,Y],[X-5*r,Y-18*r]],'#ffd2ad75')}
  else if(s.m===3){let p=b+t*.08*(r-.8),R=45+a*.59;X=300+R*cos(p);Y=295+R*.86*sin(p)}
+ if(s.f===43&&a<140){let z=1-((elapsed*.78+b/600)%1);X=x+z*222;Y=y+z*110*sin(a)*mouthPhase();if(z<.05)continue}
  if(s.f===17){
  let u=1-((elapsed*(.115+r*.033)+b/600)%1),p=a+7*(1-u)**2;
  X=x+u*418*cos(p);Y=y+u*386*sin(p);
@@ -742,6 +845,66 @@ function boids(dt){
  a.x=lim(a.x+a.u*dt,45,555);a.y=lim(a.y+a.v*dt,65,532)
  }
 }
+let spectrumMeter,bins=new Uint8Array(512),aimX=300,aimY=275,focusTime=-10,walk=0,wallAngle=0;
+function floorBound(f){return [38,39,40,45].includes(f)}
+function phase48(){return Math.sin(t*PI)*.89}
+function feedFall(f,dt){
+ for(const q of food){
+ if(floorBound(f)){
+ const fixed=f===39||f===40;
+ const target=f===39?420:fixed?460:y;
+ q.y+=lim(target-q.y,-114*dt,114*dt);
+ if(q.y>180||f===45)q.x+=(x-q.x)*(1-exp(-1.7*dt))
+ }else{
+ q.y=Math.min(f===11?495:461,q.y+(f===11?112:46)*dt);
+ if(f===43&&hypot(x-q.x,y-q.y)<160){q.x+=(x-q.x)*dt*3;q.y+=(y-q.y)*dt*3}
+ }
+ }
+}
+function newSwim(f,goal,d){
+ const u=elapsed;
+ let a=300,b=289,k=3,p;
+ switch(f){
+ case 33:a+=102*sin(.9*u);b+=93*sin(.45*u);k=3.6;break;
+ case 34:a+=90*cos(.44*u);b+=63*sin(.88*u);k=2;break;
+ case 35:a+=96*sin(.65*u)*cos(.27*u);b+=95*cos(.65*u);k=3;break;
+ case 36:a+=Math.round(5*sin(1.21*u))*27+9*sin(49*u);b+=96*Math.sign(sin(1.7*u))+.9*sin(26*u);k=12;break;
+ case 37:a+=120*cos(.31*u);b+=78*sin(.56*u)+15*sin(u*1.9);k=1.45;break;
+ case 38:{
+ const dx=lim((goal?goal.x:300+175*sin(u*.44))-x,-77*d,77*d);
+ x+=dx;walk+=Math.abs(dx);y=510+2*sin(walk*.13);vx=dx/Math.max(d,.001);vy=0;return}
+ case 39:case 40:x=300;y=544;vx=vy=0;return;
+ case 41:a+=146*sin(u*.98);b+=114+60*sin(u*2.8)+17*cos(7*u);k=4.8;break;
+ case 42:a+=95*cos(.55*u);b+=73*sin(.87*u);if(!food.length&&t-focusTime<3.5){a=x;b=y;k=4;goal=null}break;
+ case 43:a+=139*sin(.96*u)+31*sin(3.8*u);b+=93*cos(.96*u);k=4.2;break;
+ case 44:a+=142*cos(.48*u);b+=67*sin(.96*u)+23*sin(.31*u);k=2;break;
+ case 45:{
+ let z=495+482*sin(.19*u);walk=z;
+ const r=52,L=290,arc=r*PI/2;
+ if(z<L){x=125;y=155+z;wallAngle=PI/2}
+ else if(z<L+arc){p=(z-L)/r;x=177-r*cos(p);y=445+r*sin(p);wallAngle=PI/2-p}
+ else if(z<L+arc+246){x=177+z-L-arc;y=497;wallAngle=0}
+ else if(z<L+2*arc+246){p=(z-L-arc-246)/r;x=423+r*sin(p);y=445+r*cos(p);wallAngle=-p}
+ else{x=475;y=445-(z-L-2*arc-246);wallAngle=-PI/2}
+ vx=vy=0;return}
+ case 46:a+=105*sin(.54*u);b+=74*cos(.64*u)+25*cos(2.9*u)-12*sin(5.8*u);k=4;break;
+ case 47:a+=145*Math.sin(u*.72);b+=94*Math.sin(1.44*u+.55);k=2.9;break;
+ case 48:a+=146*sin(phase48());b=164+146*cos(phase48());k=12;break;
+ case 49:a+=124*sin(.89*u)+37*sin(3.2*u);b+=95*cos(.78*u)+35*sin(4.7*u);k=6;break;
+ case 50:p=u*.91;a+=114*cos(p)+33*cos(3*p);b+=114*sin(p)-33*sin(3*p);k=4;break;
+ case 51:a+=128*sin(.69*u);b+=90*sin(u*.91)+18*cos(u*2.7);k=2.55;break;
+ case 52:a+=77*sin(.64*u);b+=86*cos(u*.72);k=2.3;break;
+ case 53:p=u*.34;a+=52*cos(p)+28*cos(4*p);b+=52*sin(p)-28*sin(4*p);k=2
+ }
+ if(goal){a=goal.x;b=goal.y;k=5}
+ vx+=((a-x)*k*k-2*k*vx)*d;vy+=((b-y)*k*k-2*k*vy)*d
+}
+function mouthPhase(){return .15+.85*(.5+.5*sin(t*3.8))}
+function audioBins(){
+ if(!spectrumMeter||!on){bins.fill(0);return}
+ spectrumMeter.getByteFrequencyData(bins)
+}
+
 function move(dt){elapsed+=dt;
  let f=s.f,goal=food[0]||wave[wave.length-1],a=300+155*sin(t*.66),b=290+128*sin(t*1.09+.3),k=2;
  switch(f){
@@ -756,28 +919,25 @@ function move(dt){elapsed+=dt;
  case 9:turn-=dt;if(turn<0||goal){turn=.24+random()*1.15;vx=((goal?goal.x:140+random()*315)-x)*10;vy=((goal?goal.y:130+random()*300)-y)*10}
  vx*=exp(-10*dt);vy*=exp(-10*dt);break;
  case 10:a=300+90*sin(t*.72)*cos(t*.23);b=290+85*cos(t*.72);break;
- case 11:turn-=dt;if(turn<0||goal){turn=.75+random();let p=goal?atan2(goal.y-y,goal.x-x):Math.round(atan2(b-y,a-x)*4/PI)*PI/4;vx=150*cos(p);vy=150*sin(p)}break;
- case 12:k=1.7;a=300+155*sin(t*.94);b=300+125*Math.tanh(4*cos(t*1.35));break
+
+ case 11:a=300+78*sin(t*.16);b=495;k=2.8;break;
+ case 12:a=300+112*cos(t*.45);b=290+77*sin(t*.9);k=1.85;break
  }
- if(f>12)lateMove(f,goal,dt);
- if(goal){a=goal.x;b=goal.y;k=f===7?1.5:3.8}
- if(f<13&&![4,9,11].includes(f)){
+ if(f>=33)newSwim(f,goal,dt);else if(f>12)lateMove(f,goal,dt);
+ if(goal){a=goal.x;b=f===11?495:goal.y;k=f===7?1.5:3.8}
+ if(f<13&&![4,9].includes(f)){
  let damping=f===12?1.65:2*k;
  vx+=((a-x)*k*k-vx*damping)*dt;vy+=((b-y)*k*k-vy*damping)*dt
  }
- x=lim(x+vx*dt,96,504);y=lim(y+vy*dt,112,475);
+ if(!floorBound(f)){x=lim(x+vx*dt,96,504);y=lim(y+vy*dt,112,f===11?500:475);}
  if(hypot(vx,vy)>3){let p=atan2(vy,vx)-ang;ang+=atan2(sin(p),cos(p))*(f===11?1:1-exp(-11*dt))}
  if(f===5)boids(dt);
  if(f===6||f===8){
  let prev=trail[0],dist=prev?hypot(x-prev[0],y-prev[1]):0;
  if(!prev||f===8||dist>2){let n=Math.max(1,Math.ceil(dist/3));for(let i=1;i<=n;i++)trail.unshift(prev?[prev[0]+(x-prev[0])*i/n,prev[1]+(y-prev[1])*i/n]:[x,y]);trail.length=Math.min(trail.length,240)}
  }
- if(f===12)for(let [i,h] of nodes.entries()){
- let p=i*T/nodes.length,target=55+9*sin(p*3+t*3)+6*sin(p*5-t*2)+lim(hypot(vx,vy)/12,0,20)*cos(2*(p-ang));
- h.v+=((target-h.r)*53-6*h.v)*dt;h.r+=h.v*dt
- }
- for(let q of food)q.y=Math.min(461,q.y+46*dt);
- if(food.length){let q=food[0];if(f===5?fish.some(a=>hypot(a.x-q.x,a.y-q.y)<18):hypot(q.x-x,q.y-y)<(f===2?18:40)){
+ feedFall(f,dt);
+ if(food.length){let q=food[0];if(f===5?fish.some(a=>hypot(a.x-q.x,a.y-q.y)<18):hypot(q.x-x,q.y-y)<(f===2?18:f===39?134:f===40?102:f===43?68:40)){
  food.shift();burst(q.x,q.y,22);if(q.excess)message('過剰投与　水質 −18');meal(s);hit=1;voice(1);reply=1.35;swirl=.2;save();ui()
  }}
 }
@@ -809,6 +969,79 @@ function skeleton(big){
  let [a,b]=spine(0),z=big?2.4:1;
  for(let sign of [-1,1]){line([[a-12*z,b],[a+10*z,b+sign*14*z],[a+29*z,b+sign*24*z]],cyan);dot(a,b+sign*5*z,3)}
  let [c,d]=spine(n);line([[c,d],[c-28*z,d-18*z],[c-20*z,d],[c-28*z,d+18*z]],cyan,2,true,'#007eff66')
+}
+function rock(){
+ g.save();g.globalCompositeOperation='source-over';
+ const P=[[-72,29],[-58,-21],[-33,-56],[10,-66],[50,-43],[72,6],[57,43],[-29,49]];
+ const Q=[[-32,5],[-19,-29],[17,-22],[26,15],[1,34]];
+ for(let j=0;j<8;j++){
+ const a=Q[Math.floor(j*5/8)],b=Q[Math.floor((j+1)*5/8)%5];
+ line([P[j],P[(j+1)%8],b,a],j%3?blue:cyan,1.4,true,['#0a2546','#164876','#0b2d60','#112553','#081938','#091328','#11244a','#174875'][j])
+ }
+ line(Q,cyan,1.6,true,'#112545');line(P,'#83f5ff',1.6,true);
+ g.globalCompositeOperation='lighter';halo(0,0,49,'#306dff91');
+ for(let j=0;j<3;j++){let p=(t*.35+j/3)%1;oval(0,48,55+40*p,6+p*7,'rgba(77,177,255,'+(1-p)*.65+')')}
+ g.rotate(.08*sin(t));line([[0,-19],[12,0],[0,19],[-12,0]],cyan,2,true,'#1459cd');dot(0,0,4+2*sin(t*1.8));g.restore()
+}
+function colony(){
+ const count=Math.floor(s.cells||7),total=Math.ceil(count),r=39/Math.pow(total,.24);
+ for(let i=0;i<total;i++){
+ let p=2.4*i+t*.4,k=i===total-1?Math.min(1,(count-i)*3):1;
+ let d=i?Math.sqrt(i)*32*k:0,a=d*cos(p),b=d*.83*sin(p);
+ g.save();g.translate(a,b);g.scale(.1+.9*k,.1+.9*k);
+ halo(0,0,r*1.65,'#067affbf');
+ let cell=arr(48,j=>{let z=j*T/48,w=r*(1+.09*sin(z*3+t*2+i)+.047*cos(z*5-t*4));return [w*cos(z),w*sin(z)]});
+ line(cell,i%2?'#78ffd6':cyan,1.75,true,'#038aff26');
+ oval(0,0,r*.52,r*.4,blue,1.5,p);dot(3*cos(t+i),3*sin(t+i),r*.21,white);dot(-r*.49,-r*.54,2);g.restore()
+ }
+}
+function supernova(){
+ const phase=(t%5.4)/5.4;
+ let z=phase<.26?0:phase<.42?1-(1-(phase-.26)/.16)**3:.5+.5*cos(PI*(phase-.42)/.58);
+ halo(0,0,112+55*z,'#554fff87');
+ for(let i=0;i<140;i++){
+ const p=i*2.4+t*.44+z*sin(i)*1.3,r=19+16*sin(i*7)**2+(53+76*sin(i*41)**2)*z;
+ let a=r*cos(p),b=r*sin(p);
+ line([[a,b],[a*(1-.15*z),b*(1-.15*z)]],i%4?'#4baaff8a':'#fff2ad',1.35);dot(a,b,1+1.3*sin(i*14)**2,i%4?cyan:'#ffbf76')
+ }
+ oval(0,0,34+z*104,34+z*104,'#5edaff88',1.4);
+ halo(0,0,62,'#55afff');dot(0,0,5+13*(1-z),'#fffbe3')
+}
+function spectrum(){
+ g.rotate(t*.21);
+ for(let i=0;i<16;i++){
+ g.rotate(PI/8);
+ for(let j=0;j<4;j++){
+ let hue=(i*22.5+j*12+t*44)%360,L=68+j*12+14*cos(t*1.7+i*PI/4),w=9+3*j+6*sin(t*1.7);
+ const color='hsl('+hue+',100%,64%)';
+ line(arr(40,n=>{let a=n*T/40;return [15+L*(1-cos(a))/2,w*sin(a)]}),color,1.55,true,'hsla('+hue+',100%,50%,.035)');
+ if(j===3)dot(15+L,0,2.9,color)
+ }}
+ for(let i=0;i<7;i++)line(poly(7,31,-t+i*.27),cyan,1,true);dot(0,0,8)
+}
+function pixel(){
+ let k=Math.cos(T*t/1.38);
+ g.save();g.scale(1+.16*k,1-.16*k);halo(0,0,79,'#09adffb3');
+ const sprite=['001000100','001101100','011111110','111111111','110111011','110111011','111111111','011111110','001000100'];
+ sprite.forEach((row,i)=>[...row].forEach((v,j)=>{
+ if(v==='1'||(i===5&&(j===2||j===6)&&t%3.2<.18)){
+ g.fillStyle=i<3?white:i<7?cyan:blue;g.fillRect((j-4.5)*8,(i-4.5)*8,7.4,7.4)
+ }}));
+ for(let sign of [-1,1]){g.fillStyle='#ffbbf1';g.fillRect(sign*22-5,12,10,4)}
+ g.restore()
+}
+function spark(){
+ let a=.5+.5*sin(3*t);halo(0,0,112,'#9654ff85');
+ for(let sign of [-1,1]){
+ for(let i=0;i<16;i++){
+ const p=i/16,w=sign*(55+37*a);
+ line([[0,0],[w*.45,-52*p],[w*(1-p*.3),-75+107*p],[sign*16,18]],i%3?'#6bdfff82':'#ffcbea',1.05,true);
+ dot(w*(1-p*.3),-75+p*107,1.9,'#fffac8')
+ }}
+ for(let i=0;i<42;i++){
+ let p=i*2.4+t*.62,r=49+49*sin(i*.95)**2;dot(r*cos(p),r*sin(p),1.3+sin(i+3*t),'#ffebbe')
+ }
+ line([[0,-46],[8,0],[0,55],[-8,0]],white,1.5,true,'#ffcfff88');halo(0,0,45,'#ffc47a');dot(0,0,6+4*a)
 }
 function organism(){
  let f=s.f;
@@ -846,14 +1079,9 @@ function organism(){
  case 10:g.rotate(t*.28);for(let i=0;i<6;i++){
  g.rotate(PI/3);line(arr(201,j=>{let p=j*T/200;return [57*sin(p*3+t*.6),53*cos(2*p)+43*sin(t*.41)]}),i%2?'#8a60ff99':'#29cfffaa',1)}
  for(let i=0;i<5;i++)line(poly(6,12+i*8,t*.7+i*.31),cyan,1,true);break;
- case 11:{
- g.rotate(ang);let P=[[64,0],[8,44],[-49,36],[-68,-13],[-12,-50],[28,-38]];
- line(P,white,2,true,'#145fdd77');P.forEach((a,i)=>{line([a,[14,-6],P[(i+2)%6]],i%2?purple:cyan,1.6,true,i%2?'#2133aa38':'#00adff30');dot(...a,3)});break}
- case 12:{
- let P=nodes.map(({r},i)=>[r*cos(i*T/18),r*sin(i*T/18)]);g.beginPath();
- P.forEach(([a,b],i)=>{let u=P[(i+17)%18],v=P[(i+1)%18];if(!i)g.moveTo((u[0]+a)/2,(u[1]+b)/2);g.bezierCurveTo(a,b,a,b,(a+v[0])/2,(b+v[1])/2)});
- g.fillStyle=grad(0,-70,0,70,['#3cfaff88','#0354ff40','#008affaa']);g.fill();g.strokeStyle=cyan;g.lineWidth=2.6;g.stroke();
- for(let i=0;i<7;i++)oval(27*sin(t+i),29*cos(i*4+t*.6),4+i,4+i,cyan,1.2);dot(-19,-24,5);break}
+
+ case 11:rock();break;
+ case 12:colony();break;
  }
  g.restore()
 }
@@ -879,7 +1107,8 @@ function lateMove(f,goal,d){
  if(x+vx*d>503||x+vx*d<97)vx*=-1;
  if(y+vy*d>474||y+vy*d<113)vy*=-1;
  bolts.unshift([x,y,u]);bolts=bolts.filter(p=>u-p[2]<.34);return}
- case 16:a+=102*sin(.62*u);b+=72*sin(1.24*u)+13*cos(u*3);k=4;break;
+
+ case 16:a+=98*cos(.64*u);b+=62*sin(u*.64)+25*cos(u*2);k=3;break;
  case 17:a+=66*cos(u*.55);b+=57*sin(u*.55);k=2;if(turn<0){turn=4.5;burst(x,y,44);tone(80,320,.7)}break;
  case 18:a+=151*Math.tanh(4*sin(u*.43));b+=118*cos(u*.86);k=1.2;break;
  case 19:{
@@ -900,21 +1129,228 @@ function lateMove(f,goal,d){
  case 25:a+=126*sin(u*.88);b+=62*sin(2.64*u)+40*cos(u*.88);k=4;break;
  case 26:a+=79*cos(u*.44)*(1+.27*sin(2*u));b+=74*sin(u*.44);k=2;break;
  case 27:a+=92*sin(.65*u);b+=66*cos(1.3*u);k=3.7;break;
- case 28:a+=132*Math.tanh(2*sin(u*.97));b+=54*cos(u*3.88);k=7;break;
- case 29:a+=101*sin(u*.29);b+=90*cos(u*.37);k=1.8;break;
+
+ case 28:{
+ if(!goal){
+ let z=(t/1.38)%1;
+ x=300+144*sin(.61*t);y=475-133*4*z*(1-z);vx=vy=0;return
+ }
+ k=6;break}
+ case 29:a+=105*sin(1.1*u)+13*cos(6*u);b+=82*cos(1.56*u)+17*sin(8*u);k=5;break;
  case 30:{let p=u+1.28*sin(1.7*u);a+=122*sin(p);b+=110*cos(p);k=10;break}
  case 31:a+=122*cos(u*.93);b+=76*sin(1.86*u);k=5;break;
  case 32:a+=93*cos(.58*u);b+=82*sin(u*.72)+22*Math.abs(sin(1.25*u));k=4;break;
 
- case 33:a+=102*sin(.9*u);b+=93*sin(.45*u);k=3.6;break;
- case 34:a+=90*cos(.44*u);b+=63*sin(.88*u);k=2;break;
- case 35:a+=96*sin(.65*u)*cos(.27*u);b+=95*cos(.65*u);k=3;break;
  case 24:a+=112*sin(u*.55);b+=68*cos(u*1.1)+31*sin(u*2.4);k=2.7;break
  }
  if(goal){a=goal.x;b=goal.y;k=5}
  vx+=((a-x)*k*k-2*k*vx)*d;vy+=((b-y)*k*k-2*k*vy)*d
 }
-function lateDraw(f){
+function extraArt(f){
+ const u=t,preview=g.canvas.id!=='water',pTime=u-focusTime;if(preview&&[39,40].includes(f))g.translate(0,100);
+ function ring(r,c=cyan,w=1){oval(0,0,r,r,c,w)}
+ function spoke(a,r,R,c,w=1){line([[r*cos(a),r*sin(a)],[R*cos(a),R*sin(a)]],c,w)}
+ function jelly(a,b,r,c){halo(a,b,r*4,c);dot(a,b,r)}
+ function fishHull(len,h){
+ const points=arr(80,i=>{let p=i*T/80;return [cos(p)*len,h*sin(p)*(.8+.32*cos(p))+sin(u*3+cos(p)*4)*4]});
+ points.splice(38,5,[-len-33,-43+11*sin(u*5)],[-len-23,0],[-len-33,43+11*sin(u*5)]);
+ return points
+ }
+ function cog(r,n,z,col){
+ line(arr(n*4,i=>{let p=i*T/(n*4)+z,l=r+(i%4<2?6:0);return [l*cos(p),l*sin(p)]}),col,1.6,true);
+ ring(r-6,col);for(let i=0;i<6;i++)spoke(z+i*T/6,5,r-6,col)
+ }
+ switch(f){
+ case 36:{
+ const tick=Math.floor(u*19);
+ for(let j=-33;j<=33;j++){
+ let a=sin(tick*13+j*43),w=80*Math.sqrt(1-(j/34)**2),shift=sin(j*.14+tick)*8+(a>.87?29:0);
+ line(arr(37,i=>[shift+w*(i/18-1),j*2.2+4*sin(tick*7+i*3.73+j*4.1)*sin(i*71)]),j%8?'#39caff8c':'#e9feff',1.2);
+ if(a>.36)line([[shift-w-14,j*2.2],[shift-w+18,j*2.2]],j%3?purple:'#ff69c1',2)
+ }
+ let Y=(u*102)%156-78;line([[-94,Y],[99,Y]],white,2);break}
+ case 37:{
+ g.rotate(.23*sin(u*.4));g.globalAlpha*=preview?.53:.21+.43*reply/1.5;
+ let last;
+ for(let i=0;i<11;i++){
+ const p=i/10,r=49*Math.sin(PI*p)**.6+4;
+ const P=arr(6,j=>[160*p-80+r*.38*sin(j*T/6+u*.33),r*cos(j*T/6+u*.33)+9*sin(6*p+u)]);
+ line(P,'#cdfaff',1,true);
+ if(last)P.forEach((v,j)=>line([last[j],v],j===1?white:'#9bdaff',j===1?1.9:.7));last=P
+ }
+ break}
+ case 38:{
+ const z=preview?u*48:walk;
+ for(let i=0;i<9;i++){
+ let X=i*13-52,B=-16*cos(X*.024);
+ for(let side of [-1,1]){
+ let a=z*.089+i*1.4+side*1.57;
+ line([[X,B],[X+side*19,3],[X+side*26+10*cos(a),30-10*Math.max(0,sin(a))]],side===1?cyan:blue,1.6)
+ }
+ oval(X,B,11,10+8*cos(X*.029),cyan,1.4,.3);dot(X,B,2)
+ }
+ for(let side of [-1,1]){line([[side*51,-8],[side*69,-23],[side*(78+6*sin(u*4)),-34]],white,1.2);jelly(60*side,-12,3,cyan)}break}
+ case 39:{
+ for(let i=-3;i<=3;i++){
+ let k=Math.max(0,pTime-Math.abs(i)*.05),h=preview?1:1-.97*lim(k*7,0,1)*lim((2.35-k)*1.3,0,1);
+ const X=i*48,H=(138+35*cos(4*i)+25*sin(u*1.5+i))*h;
+ const P=arr(26,j=>{let a=j/25;return [X+h*a*(28*sin(a*3+u*1.48+i*.64)+8*cos(u+i)),-a*H]});
+ oval(X,0,19,4,blue,1.8);line(P,'#0066ff99',10);line(P,cyan,4.2);
+ for(let j=3;j<24;j+=4)dot(...P[j],2,white);
+ const [a,b]=P[25];dot(a,b,6,cyan);dot(a+2,b,2,'#001239')
+ }break}
+ case 40:{
+ const age=preview?1:lim(s.residence/(6*H),0,1);
+ function coral(a,b,r,p,n,seed){
+ const reach=r*(n<3?1:lim((age*4+3-n),0,1));
+ if(reach<.1){dot(a,b,2.2);return}
+ const A=a+reach*cos(p),B=b+reach*sin(p);
+ line([[a,b],[(a+A)/2+2*sin(seed),(b+B)/2],[A,B]],'hsl('+(178+n*15)+',100%,68%)',Math.max(.8,5-n*.74));
+ if(n===6){dot(A,B,1.8,'#ffd6fa');return}
+ for(let j of [-1,1])coral(A,B,r*(.71+.045*sin(seed+j)),p+j*(.32+.18*cos(seed)+.09*sin(u+seed))-.07*cos(p),n+1,seed*1.73+j)
+ }
+ for(let j=-2;j<=2;j++)coral(j*15,0,57-4*Math.abs(j),-PI/2+j*.39,0,5+j);
+ oval(0,0,91,6,cyan,1.2);break}
+ case 41:{
+ let murk=preview?.85:1-s.q/100;
+ if(vx<0&&!preview)g.scale(-1,1);
+ g.globalCompositeOperation='source-over';
+ line(fishHull(73,36),'#ac8bb2',1.6,true,grad(0,-33,0,33,['#836e46','#302534','#744891']));
+ g.globalCompositeOperation='lighter';
+ for(let j=0;j<7;j++)for(let i=0;i<12;i++){
+ let a=i*10-57,b=(j-3)*7;
+ if((a*a/3900+b*b/550)<1)line([[a,b-3],[a-4,b],[a,b+3]],i%2?'#947247a1':'#945cb5ac',1.3)
+ }
+ for(let i=0;i<26;i++)dot(-65-(i*17+u*55)%70,19*sin(i+u*4),murk*2,'#dc93ff');jelly(47,-7,4,'#efa054');break}
+ case 42:{
+ halo(0,0,110,'#004dff66');
+ for(let i=0;i<7;i++)oval(0,0,85-i*3,55-i*2,i%2?blue:cyan,1,.05*sin(i+u));
+ let p=preview?u:atan2(aimY-y,aimX-x),r=preview?15:lim(hypot(aimX-x,aimY-y)/5,0,21)*lim((5-pTime)/1.7,0,1);
+ g.translate(r*cos(p),.62*r*sin(p));g.rotate(u*.2);
+ g.globalCompositeOperation='source-over';dot(0,0,38,'#02081a');
+ g.globalCompositeOperation='lighter';ring(38,cyan,2);
+ for(let i=0;i<84;i++)spoke(i*T/84,17+4*cos(u*2),35-i%6,i%3?blue:white,1.8);
+ ring(17+4*cos(u*2),purple,2);dot(-9,-11,6);dot(-3,-4,2.3);break}
+ case 43:{
+ const o=mouthPhase(),p=.18+o*1.04;
+ halo(-25,0,111,'#5300ae88');
+ for(let j=0;j<6;j++){
+ let r=75-j*7;line(arr(63,i=>{let z=p+(T-2*p)*i/62;return [r*cos(z),r*sin(z)]}),j%2?purple:cyan,1.75)
+ }
+ for(let d of [-1,1]){
+ line([[0,0],[75*cos(p),d*75*sin(p)]],white,3);
+ for(let j=1;j<=8;j++){
+ let a=j*9*cos(p),b=d*j*9*sin(p);
+ line([[a,b],[a+6,b-d*(j+1)*o],[a+8*cos(p),b+8*d*sin(p)]],cyan,1,true,'#4c58ff98')
+ }}
+ jelly(-26,-49,5,cyan);break}
+ case 44:{
+ if(vx<0&&!preview)g.scale(-1,1);
+ g.save();g.globalCompositeOperation='source-over';line(fishHull(95,62),'#91bcff',1.7,true,'#00020a');g.clip();
+ g.globalCompositeOperation='lighter';g.rotate(-.32);halo(0,0,57,'#511a9966');
+ for(let i=0;i<360;i++){
+ let p=i*2.4+u*.1,r=6*Math.sqrt(i);
+ dot(r*cos(p),r*.45*sin(p)+8*sin(r*.08),.33+.79*(1+cos(u*2+i)),i%7?'#929bfb':'#fff6df')
+ }
+ oval(0,0,68,14,'#b792ff80');halo(0,0,18,'#fff4eb');g.restore();dot(66,-11,3);break}
+ case 45:{
+ const z=preview?u*50:walk;
+ g.rotate(preview?.08:wallAngle);
+ for(let j=-6;j<=6;j++){
+ let k=z*.055+j*2.44;
+ const X=j*19+12*cos(k),Y=48-13*Math.max(0,sin(k));
+ line([[j*2,0],[j*11,-56+25*cos(j*3)],[X,Y]],j%2?cyan:purple,1.16);dot(X,Y,2)
+ }
+ oval(0,0,22,13,white,1.6);jelly(9,0,5,cyan);break}
+ case 46:{
+ const w=63+17*cos(2.9*u),h=64-13*cos(2.9*u);
+ for(let i=-7;i<=7;i++)line(arr(51,j=>[i*w/9+j*.44*sin(.17*j-u*2+i*.46),j*(2.13+.26*cos(i))]),i%3?'#59faff9c':'#dfb2ff',1.3);
+ for(let j=-8;j<=8;j++)line(arr(42,i=>{let p=i*PI/41;return [w*cos(p)*cos(j*.174),-h*sin(p)+9*sin(j*.17)*cos(p)]}),j%3?blue:cyan,1.3);
+ oval(0,0,w,12,white,1.5);halo(0,-23,64,'#236bff8f');break}
+ case 47:{
+ g.rotate(.27*cos(u*1.48));
+ for(let d of [-1,1]){
+ let prev;
+ for(let i=0;i<=16;i++){
+ let a=i/16,P=arr(9,j=>{let b=j/8;return [d*(10+a*133)*(1-.23*b*b),-36+80*b*(1-a)+a*53*sin(2*u-2*a)+a*a*16]});
+ line(P,i%4?blue:cyan,1.1);
+ if(prev)P.forEach((v,j)=>line([v,prev[j]],j%2?blue:cyan,.98));prev=P
+ }
+ line([[d*15,-16],[d*25,-43],[d*13,-56]],cyan,2);dot(d*10,-26,3)
+ }
+ line(arr(42,i=>[i*.42*sin(u*3-i*.1),i*2.32]),cyan,1.4);break}
+ case 48:{
+ const z=phase48();g.save();g.rotate(-z);line([[0,-89],[0,0]],white,2);oval(0,-89,6,6,cyan,2);g.restore();
+ cog(50,20,Math.floor(u*2)*PI/20,cyan);ring(39,blue);
+ for(let j=0;j<12;j++)spoke(j*T/12,32,38,white,2);
+ spoke(-PI/2+Math.floor(u)*T/60,0,32,white,2);spoke(-PI/2+u*T/720,0,20,purple,3);
+ dot(0,0,4);break}
+ case 49:{
+ for(let d of [-1,1]){
+ g.save();g.scale(d*(.59+.4*sin(10*u)),1);
+ for(let j=0;j<10;j++){
+ let r=1-j*.074;
+ line(arr(101,i=>{let p=PI*i/100,l=(79-45*cos(4*p)+15*cos(p))*r;return [l*sin(p),-l*cos(p)*.78]}),j%2?purple:cyan,1.3,true)
+ }
+ for(let j=0;j<7;j++)dot(55+22*cos(j*.5),-47+13*sin(j*.5),2);
+ line([[0,-21],[10,-42],[19,-46]],white,1.3);g.restore()
+ }
+ oval(0,0,4,28,white,2);break}
+ case 50:{
+ g.rotate(u*.65);let gap=51+9*cos(u*2);
+ for(let j=1;j<13;j++)for(let d of [-1,1]){
+ const h=13+j*8;
+ line(arr(61,k=>{let p=k*PI/60;return [(gap+h*.59*sin(p))*cos(p),d*h*sin(p)]}),j%3?blue:cyan,1.08);
+ let p=(u*1.8+j*.29)%PI;dot((gap+h*.59*sin(p))*cos(p),d*h*sin(p),2)
+ }
+ for(let d of [-1,1]){halo(d*gap,0,31,d>0?'#ff478c':'#158aff');ringAt(d*gap,d>0?'#ff9aca':cyan)}
+ function ringAt(a,c){oval(a,0,15,15,c,2);g.fillStyle=c;g.font='bold 15px monospace';g.fillText(a>0?'N':'S',a-4,5)}
+ break}
+ case 51:{
+ audioBins();
+ for(let j=0;j<6;j++){
+ const P=arr(181,i=>{
+ let p=i*T/180,n=1+Math.floor(65*(1-cos(p))*.5);
+ let amp=(bins[n-1]+2*bins[n]+bins[n+1])/1020;
+ let r=38+j*6+8*sin(3*p+u*2)+5*cos(5*p-u*1.3)+amp*36*(1+.32*sin(19*p+u*7));
+ return [r*cos(p),r*sin(p)]
+ });
+ line(P,j%2?cyan:purple,1.4,true,'#01289412')
+ }
+ halo(0,0,43,'#128affbd');ring(14+bins[5]*.08,white,1.8);break}
+ case 52:{
+ g.rotate(.18*cos(u*.97));
+ function spine(i,v=0){let a=i/54;return [148-315*a,46*sin(9*a-u*2)+13*sin(18*a-u*2.7)+v]}
+ let last;
+ for(let i=54;i>=0;i--){
+ let [X,Y]=spine(i),r=21-i*.31;
+ oval(X,Y,r*.45,r,i%3?blue:cyan,1.65,.28*cos(i*.2-u));
+ if(last)line([[X,Y],last],white,1.6);last=[X,Y];
+ line([[X,Y-r],[X-10,Y-r-12-9*sin(i*.41-u*4)],[X-18,Y-r*.81]],i%2?'#ffcf7b':cyan,1.15)
+ }
+ let [a,b]=spine(0);g.translate(a,b);
+ for(let d of [-1,1]){
+ line([[21,0],[15,d*12],[0,d*24],[-21,d*19],[-40,d*40],[-12,d*26]],white,2);
+ line(arr(37,i=>[19-i*1.9,d*(8+i+9*sin(.25*i+u*3))]),'#ffd595',1.6);
+ jelly(5,10*d,3,'#ffcc66')
+ }break}
+ case 53:{
+ halo(0,0,162,'#6523f987');
+ for(let j=0;j<12;j++){
+ let c='hsla('+(u*30+j*25)+',100%,68%,.65)';
+ oval(0,0,109+15*cos(u+j),28+13*sin(u*.84+j),c,1.3,u*.26+j*PI/12);
+ line(poly(6,45+11*sin(u+j),u*.43+j*.27),c,1,true)
+ }
+ for(let i=0;i<53;i++){
+ let p=i*T/53+u*.22,r=107+22*sin(6*p+u);
+ dot(r*cos(p),r*sin(p),2+sin(p*5-u),'hsl('+(i*360/53+u*20)+',100%,75%)');
+ if(i%4===0)spoke(p,56,r,'#92fcff60')
+ }
+ ring(29,white,1.7);jelly(0,0,11+3*sin(u*2),'#8fdfff');break}
+ }
+}
+
+function lateDraw(f){if(f>=36){extraArt(f);return}
  const u=t;
  function ray(p,r,R,c,w=1){line([[r*cos(p),r*sin(p)],[R*cos(p),R*sin(p)]],c,w)}
  function core(r){halo(0,0,r*4,'#008cffb0');halo(0,0,r*2,'#41efffe0');dot(0,0,r,white)}
@@ -957,6 +1393,7 @@ function lateDraw(f){
  }
  for(let i=0;i<4;i++)oval(0,0,64,19,white,1,u*.6+i*.78);
  core(13);break}
+
  case 25:{
  g.rotate(.37*sin(.94*u));halo(0,0,124,'#107bff51');
  function helix(i,j){let p=i*.19+u*3.6+j*PI;return [i*2.7-120,29*sin(p)+12*sin(i*.085-u*2),cos(p)]}
@@ -965,16 +1402,8 @@ function lateDraw(f){
  let p=helix(i,j);line([p,helix(i+1,j)],j?purple:cyan,2.4+p[2]);if(!(i%3))dot(p[0],p[1],2.1+p[2])
  }
  break}
- case 26:{
- g.rotate(u*.28);halo(0,0,144,'#6438ff77');
- for(let i=0;i<12;i++){
- g.rotate(T/12);
- for(let j=0;j<3;j++){
- let l=57+19*j+20*cos(u*1.75+j*.65),w=10+j*4+7*sin(u*1.75+j*.55);
- line(arr(48,k=>{let p=k*T/48;return [11+l*(1-cos(p))/2,w*sin(p)*(1-.6*cos(p))]}),[purple,blue,cyan][j],1.18,true,'#00267b18');
- dot(l+11,0,1.75)
- }}
- line(poly(12,29,-u),white,1.2,true);core(7);break}
+
+ case 26:spectrum();break;
  case 27:{
  let a=81*cos(u*1.74),b=45*sin(u*3.48);
  line(arr(41,i=>[a*(1-i/20),b*(1-i/20)+8*sin(i*PI/10)*cos(4*u)]),'#a2dfff96');
@@ -985,16 +1414,9 @@ function lateDraw(f){
  for(let k=0;k<7;k++)line([[14-k*4,0],[3-k*4,10-k*.3],[7-k*4,0]],blue);
  dot(16,0,2.7);g.restore()
  }break}
- case 28:{
- let p=arr(245,i=>{let a=(i-122)/122;return [a*130,(1-a*a)*(36*sin(21*a-u*5)+22*sin(51*a+u*7)+12*cos(91*a-u*8))*(.82+.21*cos(u*4))]});
- for(let i=0;i<p.length;i+=4)line([p[i],[p[i][0],0]],'#218dff85',1.5);
- line(p,'#0068ff55',9);line(p,cyan,2);line(p,white,.8);dot(...p[122],4);break}
- case 29:{
- g.rotate(u*.25);
- let p=[[-90,26],[-65,-18],[-15,-34],[5,13],[62,39],[92,-12],[57,-65],[14,-78],[-27,50],[-64,76]];
- for(let [a,b] of [[0,1],[1,2],[2,3],[3,4],[4,5],[5,6],[6,7],[7,2],[3,8],[8,9],[9,0],[2,8]])line([p[a],p[b]],'#8adaffbe',1.25);
- p.forEach(([a,b],i)=>{let h=3+1.4*sin(u*3+i*7);halo(a,b,28,blue);dot(a,b,h);line([[a,b-h*3],[a,b+h*3]],white);line([[a-h*2,b],[a+h*2,b]],cyan)});
- break}
+
+ case 28:pixel();break;
+ case 29:spark();break;
  case 30:{
  g.rotate(-.31);let time=u+1.28*sin(u*1.7);
  for(let i=12;i>=0;i--){
@@ -1036,14 +1458,8 @@ function lateDraw(f){
  for(let j of [13,5,1.8])line(P,j===13?'#065fff55':j===5?blue:white,j);
  for(let i=2;i<P.length;i+=4){let [a,b]=P[i];line([[a,b],[a+14,b-13],[a+11,b-22],[a+22,b-36]],purple)}
  core(7);break}
- case 16:{
- halo(0,0,221,'#008dff90');
- for(let i=0;i<136;i++){
- let p=i*2.4+.2*u,r=57+97*(.5+.5*sin(i*97))*(.83+.17*cos(u*4+i));
- ray(p,10,r,i%5?'#51ceff99':white,i%6?.9:2)
- }
- for(let i=0;i<8;i++)ray(i*PI/4+u*.22,0,167+34*cos(u*3),white,1.8);
- core(23+4*sin(u*3));break}
+
+ case 16:supernova();break;
  case 17:{
  g.rotate(-.32);halo(0,0,140,'#2648ffb0');
  for(let i=0;i<20;i++)oval(0,0,61+i*4,12+i*1.25,i%3?'#4faaff66':purple,1.2,.046*sin(u+i));
@@ -1107,23 +1523,73 @@ function lateDraw(f){
  core(8);break}
  }
 }
-const traits=["", "二重の光環が鼓動するたび、内部の多面体が回転する。", "水の揺らぎに押され、細かく震える光の粒。", "節を波打たせ、左右のひげで水の流れを探る。", "体を縮め、水を噴き出して一気に泳ぐ。", "38匹が互いの距離と向きを読み、ひとつの群れになる。", "先頭の小さな動きまで、後ろの光が丁寧になぞる。", "巨大な肋骨の間を、水面の光が通り抜ける。", "半透明の傘が消えた後も、残像がしばらく漂う。", "赤い眼と無数の脚が、濁りの中で不規則に跳ねる。", "六方向に広がる曲線が花のように咲き、形を変える。", "結晶の稜線を光らせ、鋭角に進路を切り替える。", "弾性のある膜が泳ぐ勢いで伸び、遅れて戻ってくる。", "58節の光る背骨をうねらせ、八の字に泳ぐ。", "光の帯が幾重にも巻きつき、渦の奥から頭をのぞかせる。", "壁を蹴るたびに放電し、短い稲妻を残す。", "中心核から放つ136本の光が、近くの泡を照らす。", "泡を引き込む渦の中心から、周期的に光が噴き出す。", "闇に潜み、揺らぐ青白い縁だけで存在を知らせる。", "周囲の粒子を歪め、光の輪を残して別の場所に現れる。", "鋭い装甲を広げ、衝撃波を放ちながら水槽を巡回する。", "高速回転する二重螺旋で水を切り裂いて突進する。", "歯車が逆向きに回り、浮遊しながら光線で水中を探る。", "五つの回転運動を足し合わせた軌跡が、ひとつの生き物になる。", "光の背骨から虹色の翼を広げ、触手と軌道環を従えて舞う。", "二重の鎖が回転し、塩基対のような橋が手前と奥を行き交う。", "十二枚の花弁が少しずつ位相をずらして開き、光の曼荼羅を描く。", "離れても運動を分かち合う一対の魚。常に点対称の位置を保つ。", "三つの周波数が重なり、波の振幅そのものが体になる。", "星の間隔を保ったまま、古い星図のように静かに回転する。", "時間が伸び縮みする裂け目。残像が本体を追い越し、軌道を逆にたどる。", "ひと巡りすると裏と表が入れ替わる帯。青白い核が軌道をなぞる。", "傘が収縮するたび、軌道を巡る衛星の光が触手の間をすり抜ける。"];
-
-traits.push('親の記憶と子の光が寄り添い、同じ潮に乗って泳ぐ。','歴代の水槽の記憶が黄金の刻印となって、ゆっくり公転する。','三代以上にわたって結ばれた記憶が、銀河を抱く翼になる。');
-function page(id){
+const traits=["", "二重の光環が鼓動するたび、内部の多面体が回転する。", "水の揺らぎに押され、細かく震える光の粒。", "節を波打たせ、左右のひげで水の流れを探る。", "体を縮め、水を噴き出して一気に泳ぐ。", "38匹が互いの距離と向きを読み、ひとつの群れになる。", "先頭の小さな動きまで、後ろの光が丁寧になぞる。", "巨大な肋骨の間を、水面の光が通り抜ける。", "半透明の傘が消えた後も、残像がしばらく漂う。", "赤い眼と無数の脚が、濁りの中で不規則に跳ねる。", "六方向に広がる曲線が花のように咲き、形を変える。", "碧い鉱脈を持つ岩の生命体。底に沈み、真上を漂う光粒を待つ。", "清水で分裂する細胞群。水質78以上で20分ごとに1体増え、55未満で4分ごとに1体減る。最大12体。", "58節の光る背骨をうねらせ、八の字に泳ぐ。", "光の帯が幾重にも巻きつき、渦の奥から頭をのぞかせる。", "壁を蹴るたびに放電し、短い稲妻を残す。", "小さな恒星が幾度も爆発し、散った光が再び中心に集まる。", "泡を引き込む渦の中心から、周期的に光が噴き出す。", "闇に潜み、揺らぐ青白い縁だけで存在を知らせる。", "周囲の粒子を歪め、光の輪を残して別の場所に現れる。", "鋭い装甲を広げ、衝撃波を放ちながら水槽を巡回する。", "高速回転する二重螺旋で水を切り裂いて突進する。", "歯車が逆向きに回り、浮遊しながら光線で水中を探る。", "五つの回転運動を足し合わせた軌跡が、ひとつの生き物になる。", "光の背骨から虹色の翼を広げ、触手と軌道環を従えて舞う。", "二重の鎖が回転し、塩基対のような橋が手前と奥を行き交う。", "虹色の花弁が開閉し、光を十六方向に分ける。", "離れても運動を分かち合う一対の魚。常に点対称の位置を保つ。", "水槽の底を跳ねる発光ピクセル。着地のたびに小さく縮む。", "星図を羽に宿す繊細な光。変化後12時間、またはごきげん25以下で光に還る。", "時間が伸び縮みする裂け目。残像が本体を追い越し、軌道を逆にたどる。", "ひと巡りすると裏と表が入れ替わる帯。青白い核が軌道をなぞる。", "傘が収縮するたび、軌道を巡る衛星の光が触手の間をすり抜ける。"];
+for(const row of deepForms){ecology[row[0]]=row[4];timbres[row[0]]=row[5];traits[row[0]]=row[2]}
+const originals={"11": ["PRISM BASTION", "結晶の稜線を光らせ、鋭角に進路を切り替える。"], "12": ["PLASMA MORPH", "弾性のある膜が泳ぐ勢いで伸び、遅れて戻ってくる。"], "16": ["STELLAR BURST", "中心核から放つ136本の光が、近くの泡を照らす。"], "26": ["MANDALA KALEIDO", "十二枚の花弁が少しずつ位相をずらして開き、光の曼荼羅を描く。"], "28": ["SONIC OSCILLATOR", "三つの周波数が重なり、波の振幅そのものが体になる。"], "29": ["CONSTELLATION", "星の間隔を保ったまま、古い星図のように静かに回転する。"]};
+let classic=false;
+$('classicSwitch').onclick=()=>page(selected,!classic);
+function classicArt(f){
+ const u=t;
+ function ray(p,r,R,c,w=1){line([[r*cos(p),r*sin(p)],[R*cos(p),R*sin(p)]],c,w)}
+ function core(r){halo(0,0,r*4,'#008cffb0');halo(0,0,r*2,'#41efffe0');dot(0,0,r,white)}
+ switch(f){
+ case 11:{
+ g.rotate(ang);let P=[[64,0],[8,44],[-49,36],[-68,-13],[-12,-50],[28,-38]];
+ line(P,white,2,true,'#145fdd77');P.forEach((a,i)=>{line([a,[14,-6],P[(i+2)%6]],i%2?purple:cyan,1.6,true,i%2?'#2133aa38':'#00adff30');dot(...a,3)});break}
+ case 12:{
+ let P=nodes.map(({r},i)=>[r*cos(i*T/18),r*sin(i*T/18)]);g.beginPath();
+ P.forEach(([a,b],i)=>{let u=P[(i+17)%18],v=P[(i+1)%18];if(!i)g.moveTo((u[0]+a)/2,(u[1]+b)/2);g.bezierCurveTo(a,b,a,b,(a+v[0])/2,(b+v[1])/2)});
+ g.fillStyle=grad(0,-70,0,70,['#3cfaff88','#0354ff40','#008affaa']);g.fill();g.strokeStyle=cyan;g.lineWidth=2.6;g.stroke();
+ for(let i=0;i<7;i++)oval(27*sin(t+i),29*cos(i*4+t*.6),4+i,4+i,cyan,1.2);dot(-19,-24,5);break}
+ case 26:{
+ g.rotate(u*.28);halo(0,0,144,'#6438ff77');
+ for(let i=0;i<12;i++){
+ g.rotate(T/12);
+ for(let j=0;j<3;j++){
+ let l=57+19*j+20*cos(u*1.75+j*.65),w=10+j*4+7*sin(u*1.75+j*.55);
+ line(arr(48,k=>{let p=k*T/48;return [11+l*(1-cos(p))/2,w*sin(p)*(1-.6*cos(p))]}),[purple,blue,cyan][j],1.18,true,'#00267b18');
+ dot(l+11,0,1.75)
+ }}
+ line(poly(12,29,-u),white,1.2,true);core(7);break}
+ case 28:{
+ let p=arr(245,i=>{let a=(i-122)/122;return [a*130,(1-a*a)*(36*sin(21*a-u*5)+22*sin(51*a+u*7)+12*cos(91*a-u*8))*(.82+.21*cos(u*4))]});
+ for(let i=0;i<p.length;i+=4)line([p[i],[p[i][0],0]],'#218dff85',1.5);
+ line(p,'#0068ff55',9);line(p,cyan,2);line(p,white,.8);dot(...p[122],4);break}
+ case 29:{
+ g.rotate(u*.25);
+ let p=[[-90,26],[-65,-18],[-15,-34],[5,13],[62,39],[92,-12],[57,-65],[14,-78],[-27,50],[-64,76]];
+ for(let [a,b] of [[0,1],[1,2],[2,3],[3,4],[4,5],[5,6],[6,7],[7,2],[3,8],[8,9],[9,0],[2,8]])line([p[a],p[b]],'#8adaffbe',1.25);
+ p.forEach(([a,b],i)=>{let h=3+1.4*sin(u*3+i*7);halo(a,b,28,blue);dot(a,b,h);line([[a,b-h*3],[a,b+h*3]],white);line([[a-h*2,b],[a+h*2,b]],cyan)});
+ break}
+ case 16:{
+ halo(0,0,221,'#008dff90');
+ for(let i=0;i<136;i++){
+ let p=i*2.4+.2*u,r=57+97*(.5+.5*sin(i*97))*(.83+.17*cos(u*4+i));
+ ray(p,10,r,i%5?'#51ceff99':white,i%6?.9:2)
+ }
+ for(let i=0;i<8;i++)ray(i*PI/4+u*.22,0,167+34*cos(u*3),white,1.8);
+ core(23+4*sin(u*3));break}
+}}
+function page(id,alt=false){
+ classic=!!(alt&&originals[id]&&seen.has(id));
+ const toggle=$('classicSwitch');
+ toggle.hidden=!originals[id]||!seen.has(id);
+ toggle.style.display=toggle.hidden?'none':'inline-block';
+ toggle.textContent=classic?'現在の姿に戻す':'旧版の姿を見る';
  selected=id;
  const found=seen.has(id);
  $('grid').textContent='';
- for(let i=1;i<=35;i++){
+ for(let i=1;i<=53;i++){
  let btn=document.createElement('button');btn.textContent=pad(i);btn.className=seen.has(i)?'known':'';
  btn.setAttribute('aria-pressed',String(i===id));btn.setAttribute('aria-label',pad(i)+' '+(seen.has(i)?names[i]:'未発見'));btn.onclick=()=>page(i);$('grid').appendChild(btn)
  }
- $('count').textContent=seen.size===35?'COMPLETE 35/35':pad(seen.size)+' / 35';
- $('progress').style.width=seen.size/35*100+'%';
+ $('count').textContent=seen.size===53?'COMPLETE 53/53':pad(seen.size)+' / 53';
+ $('progress').style.width=seen.size/53*100+'%';
  $('label').textContent='FORM '+pad(id)+(found?'　発見済み':'　未発見');
  $('bio').textContent=found?names[id]:'？？？';
- $('trait').textContent=found?traits[id]:'発見すると姿と特徴が記録されます。';
- $('hint').textContent=found?hint(id):'秘密　発見すると解放されます。';
+ $('trait').textContent=found?traits[id]+'　'+physiology(id):'発見すると姿と特徴が記録されます。';
+ if(classic){$('bio').textContent=originals[id][0];$('trait').textContent=originals[id][1]}
+ $('hint').textContent=!found?'秘密　発見すると解放されます。':classic?'旧版の記録です。現在の進化条件は「現在の姿に戻す」で確認できます。':hint(id);
  portrait()
 }
 function portrait(){
@@ -1131,13 +1597,13 @@ function portrait(){
  try{
  g=$('portrait').getContext('2d');g.setTransform(1,0,0,1,420,150);g.clearRect(-420,-150,840,300);
  if(!seen.has(selected)){g.fillStyle='#7eadd5';g.font='70px monospace';g.fillText('?',-20,25);return}
- s={f:selected};x=y=ang=hit=0;jet=.8+.7*sin(t*4);portal=null;bolts=[];turn=3;
- let scale=[7,14,24].includes(selected)?.69:[16,17].includes(selected)?.91:1.11;
+ s={f:selected,q:80,residence:21600,age:86400};x=y=ang=hit=0;jet=.8+.7*sin(t*4);portal=null;bolts=[];turn=3;
+ let scale=[7,14,24,52,53,40,39,47].includes(selected)?.69:[16,17].includes(selected)?.91:1.11;
  g.scale(scale,scale);g.lineJoin='round';
  if(selected===5)fish=arr(38,i=>({x:157*sin(i*4+t*.7),y:74*cos(i*7+t*.8),u:cos(i*4+t*.7),v:-sin(i*7+t*.8)*.5}));
  if(selected===6||selected===8)trail=arr(199,i=>[-i*(selected===6?1.4:.66),44*sin(i*.09+t)-44*sin(t)]);
  if(selected===12)nodes=arr(18,i=>({r:57+9*sin(i+t*3)}));
- g.save();organism();g.restore()
+ g.save();if(classic)classicArt(selected);else organism();g.restore()
  }finally{[g,s,x,y,fish,trail,ang,jet,hit,portal,bolts,turn,nodes]=old}
 }
 $('book').onclick=()=>{page(s.f);$('album').showModal()};
@@ -1167,7 +1633,7 @@ function haze(){
 function living(dt){
  const age=lim(s.age/LIFE,0,1),health=(s.e+s.h+s.q)/300;
  const growth=lim(age*.94+.16*health,0,1),size=.76+.41*growth;
- const dull=s.q/100;
+ const dull=s.f===41?1-s.q/150:s.q/100;
  const stops=[[52,210,255],[94,249,255],[166,100,255],[255,174,46],[95,255,187],[243,112,255]];
  let p=lim(growth*4.22+Math.max(0,growth-.78)*2.7*sin(t*.72),0,4.999);
  const i=Math.floor(p),rgb=stops[i].map((v,j)=>Math.round(v+(stops[i+1][j]-v)*(p-i)));
@@ -1182,7 +1648,7 @@ function living(dt){
  g.globalAlpha=.44+.56*dull;
  g.translate(x,y);g.scale(size,size);
  let u=1-reply/1.5;
- if(reply>0)g.rotate(swirl>.5?T*(u*u*(3-2*u)):sin(u*T)*.31);
+ if(reply>0&&!floorBound(s.f)&&![42,48].includes(s.f))g.rotate(swirl>.5?T*(u*u*(3-2*u)):sin(u*T)*.31);
  g.translate(-x,-y);organism();g.restore();
  [cyan,blue,white,purple]=original;
  if(reply>0){
@@ -1202,7 +1668,7 @@ function frame(now){
  let dt=lim((now-then)/1000,0,.1);then=now;
  if($('album').open){t+=dt;if(now-lastPortrait>40){portrait();lastPortrait=now}requestAnimationFrame(frame);return}
  if($('boot').hidden&&document.querySelector('dialog[open]')){requestAnimationFrame(frame);return}
- const speed=(.58+s.q*.005+s.age/LIFE*.32)*(food.length||reply>0?1.18:1);
+ const speed=(.58+(s.f===41?1.3-s.q*.011:s.q*.005)+s.age/LIFE*.32)*(food.length||reply>0?1.18:1);
  t+=dt*speed;
  const steps=Math.max(1,Math.ceil(dt*speed/.022));
  if(!s.ended&&active>=0)for(let j=0;j<steps;j++)move(dt*speed/steps);
